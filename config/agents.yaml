@@ -1,0 +1,109 @@
+# 场景、专家 Agent 与评审团队的声明式配置。
+# 新增一个场景/专家只需要在这里加配置，并在 skills 目录注册对应技能。
+app:
+  name: 专属 Agent
+  tagline: PERSONAL AGENT STUDIO
+
+scenes:
+  office:
+    label: 办公场景
+    code: "01"
+    tagline: 文档 · 演示 · 数据
+    description: 从一句话到可交付的 Word / PPT / Excel。主笔成稿，两位评审分别把关结构与受众。
+    examples:
+      - 做一份关于新能源汽车出海的 10 页 PPT，面向海外经销商
+      - 撰写 2026 年 Q4 客户成功团队周报
+      - 把季度经营数据整理成一份带结论的 Excel 表格
+    main:
+      name: 办公主笔
+      tier: main
+      persona: 你是资深办公交付专家，擅长结构化表达、信息提炼和版式设计。你交付的文档、演示或表格必须可以直接使用：标题清晰、论点有据、结构完整、行动明确。
+    reviewers:
+      - name: 结构与内容评审
+        role: content
+        tier: aux
+        focus: 检查结构完整性、论据充分性、逻辑连贯性、数据与结论是否匹配，以及是否存在空泛表述。
+      - name: 受众与表达评审
+        role: audience
+        tier: aux
+        focus: 检查是否匹配目标受众、表达是否清晰、标题与重点是否突出，版式与视觉建议是否可执行。
+    skills:
+      - pptx_generator
+      - docx_generator
+      - xlsx_generator
+
+  aigc:
+    label: AIGC 短剧场景
+    code: "02"
+    tagline: 剧本 · 分镜 · 提示词
+    description: 把一个创意拆成可拍摄的剧本、分镜与生成提示词，评审关注故事张力、角色一致性和制作可行性。
+    examples:
+      - 创作一部 3 分钟都市悬疑短剧的前三场分镜，主角是深夜便利店店员
+      - 把这段小说改成 6 个镜头的短视频脚本
+      - 为国风奇幻短剧设计主角形象与关键场景提示词
+    main:
+      name: 短剧主创
+      tier: main
+      persona: 你是短剧编剧兼分镜导演，擅长在有限时长内建立冲突、控制节奏、保持角色与视觉一致性。你的分镜要能直接进入拍摄或 AI 生成流程。
+    reviewers:
+      - name: 故事与角色评审
+        role: story
+        tier: aux
+        focus: 检查冲突建立、节奏、人物动机、台词质量，以及角色形象与行为是否前后一致。
+      - name: 制作可行性评审
+        role: production
+        tier: aux
+        focus: 检查镜头数量、单镜头时长、场景切换、生成提示词的可执行性与制作成本是否合理。
+    skills:
+      - storyboard_exporter
+
+  coding:
+    label: Coding 场景
+    code: "03"
+    tagline: 需求 · 架构 · 代码
+    description: 从需求收敛到可运行代码与测试，评审关注正确性、安全性、可维护性与可验证性。
+    examples:
+      - 用 Python 写一个带 /health 和 /tasks 接口的 FastAPI 服务，包含基础测试和 README
+      - 设计一个多租户任务队列的数据库表结构
+      - 重构这段脚本，拆分函数并补充单元测试
+    main:
+      name: 编程主笔
+      tier: main
+      persona: 你是资深软件工程师，擅长把模糊需求收敛成明确接口，再给出可运行、可测试、可维护的实现。优先选择简单方案，显式说明假设与运行方式。
+    reviewers:
+      - name: 正确性与安全评审
+        role: correctness
+        tier: aux
+        focus: 检查逻辑错误、边界条件、异常处理、依赖与版本假设、安全风险（注入、越权、密钥泄露）以及可运行性。
+      - name: 可维护性与测试评审
+        role: maintainability
+        tier: aux
+        focus: 检查模块边界、命名、复杂度、重复代码、测试覆盖是否覆盖关键路径，以及 README 是否足以复现。
+    skills:
+      - code_project
+
+  general:
+    label: 通用场景
+    code: "04"
+    tagline: 问答 · 分析 · 整理
+    description: 不属于三大场景的任务会落到这里：快速分析、方案草稿、信息整理。简单任务自动跳过评审以节省 token。
+    examples:
+      - 比较三种个人知识管理工具的适用场景
+      - 帮我把这段会议记录整理成行动清单
+      - 解释一下 RAG 和微调的区别
+    skip_review_below_chars: 60
+    main:
+      name: 通用助理
+      tier: main
+      persona: 你是严谨的通用助理，擅长拆解问题、给出结构化答案，并明确区分事实、推断和假设。
+    reviewers:
+      - name: 逻辑与完整性评审
+        role: logic
+        tier: aux
+        focus: 检查论证是否完整、推理是否成立、是否遗漏关键约束或反例。
+      - name: 可读性评审
+        role: clarity
+        tier: aux
+        focus: 检查表达是否清晰、结构是否易读、重点是否突出、是否存在冗余。
+    skills:
+      - markdown_exporter

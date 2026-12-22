@@ -1,0 +1,109 @@
+# 单副本参考清单：当前 SQLite + 进程内线程池只适合单实例。
+# 多副本前请先切 PostgreSQL、外部队列和对象存储。
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-platform
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agent-data
+  namespace: agent-platform
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: agent-secrets
+  namespace: agent-platform
+type: Opaque
+stringData:
+  AGENT_DEMO_MODE: "auto"
+  LLM_BASE_URL: ""
+  LLM_API_KEY: ""
+  LLM_MODEL_MAIN: ""
+  LLM_MODEL_AUX: ""
+  LLM_MODEL_TOOL: ""
+  AGENT_API_TOKEN: ""
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-platform
+  namespace: agent-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-platform
+  template:
+    metadata:
+      labels:
+        app: agent-platform
+    spec:
+      containers:
+        - name: agent
+          image: agent-platform:0.2.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8010
+          envFrom:
+            - secretRef:
+                name: agent-secrets
+          env:
+            - name: AGENT_DATA_DIR
+              value: /app/data
+            - name: AGENT_HOST
+              value: "0.0.0.0"
+            - name: AGENT_PORT
+              value: "8010"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8010
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8010
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: agent-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-platform
+  namespace: agent-platform
+spec:
+  selector:
+    app: agent-platform
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8010

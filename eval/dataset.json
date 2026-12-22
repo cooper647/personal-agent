@@ -1,0 +1,58 @@
+[
+  {
+    "id": "office_pptx",
+    "scene": "office",
+    "prompt": "为新能源汽车出海项目制作一份 10 页 PPT，面向海外经销商，突出市场机会、本地化策略与 90 天落地路线图。",
+    "expected_kind": "presentation",
+    "expected_keywords": ["经销商", "本地化", "路线图"]
+  },
+  {
+    "id": "office_docx",
+    "scene": "office",
+    "prompt": "撰写一份 2026 年 Q4 客户成功团队周报，包含本周进展、关键数据、风险与下周计划。",
+    "expected_kind": "document",
+    "expected_keywords": ["本周", "下周", "风险"]
+  },
+  {
+    "id": "office_xlsx",
+    "scene": "office",
+    "prompt": "把季度经营数据整理成一份带结论的 Excel 表格。",
+    "expected_kind": "spreadsheet",
+    "expected_keywords": ["季度", "数据"]
+  },
+  {
+    "id": "aigc_storyboard",
+    "scene": "aigc",
+    "prompt": "创作一部 3 分钟都市悬疑短剧的前三场分镜，主角是深夜便利店店员，主题是‘被遗忘的顾客’。",
+    "expected_kind": "storyboard",
+    "expected_keywords": ["林小满", "顾先生", "镜头"]
+  },
+  {
+    "id": "coding_fastapi",
+    "scene": "coding",
+    "prompt": "用 Python 写一个带 /health 和 /tasks 接口的 FastAPI 服务，包含基础测试和 README。",
+    "expected_kind": "code",
+    "expected_keywords": ["FastAPI", "/health", "/tasks"]
+  },
+  {
+    "id": "coding_script",
+    "scene": "coding",
+    "prompt": "写一个 Python 脚本，读取 CSV 并输出数值列汇总。",
+    "expected_kind": "code",
+    "expected_keywords": ["CSV", "汇总"]
+  },
+  {
+    "id": "general_compare",
+    "scene": "general",
+    "prompt": "比较三种个人知识管理工具的适用场景，并给出一个两周内可执行的选型验证方案。",
+    "expected_kind": "markdown",
+    "expected_keywords": ["知识管理", "验证"]
+  },
+  {
+    "id": "general_explain",
+    "scene": "general",
+    "prompt": "解释 RAG 和微调的区别。",
+    "expected_kind": "markdown",
+    "expected_keywords": ["RAG", "微调"]
+  }
+]

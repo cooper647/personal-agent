@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="专属 Agent：打开就能聊的个人工作台。模型、人设、记忆和文件由你掌控；需要时把任务交给多 Agent 团队。">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>专属 Agent · Personal Agent Studio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/apple.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="#/chat" aria-label="专属 Agent 工作台">
+        <span class="brand-mark" aria-hidden="true">专</span>
+        <span class="brand-text">
+          <strong>专属 Agent</strong>
+          <small>PERSONAL AGENT STUDIO</small>
+        </span>
+      </a>
+
+      <nav class="rail-nav" aria-label="主导航">
+        <a class="nav-item" href="#/chat" data-nav="chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2v-5a8 8 0 1 1 18-5z"/><path d="M8 11h8M8 15h5"/></svg>
+          <span>对话</span>
+          <small>01</small>
+        </a>
+        <a class="nav-item" href="#/tasks" data-nav="tasks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          <span>任务</span>
+          <small>02</small>
+        </a>
+        <a class="nav-item" href="#/knowledge" data-nav="knowledge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7h8M8 11h6"/></svg>
+          <span>资料库</span>
+          <small>03</small>
+        </a>
+        <a class="nav-item" href="#/settings" data-nav="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></svg>
+          <span>设置</span>
+          <small>04</small>
+        </a>
+        <div class="nav-group-label">管理</div>
+        <a class="nav-item" href="#/skills" data-nav="skills">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg>
+          <span>技能</span>
+          <small>05</small>
+        </a>
+        <a class="nav-item" href="#/scenes" data-nav="scenes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>场景</span>
+          <small>06</small>
+        </a>
+        <a class="nav-item" href="#/canvas" data-nav="canvas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>画布</span>
+          <small>07</small>
+        </a>
+        <a class="nav-item" href="#/team" data-nav="team">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17 14a6 6 0 0 1 4 6"/></svg>
+          <span>团队</span>
+          <small>08</small>
+        </a>
+        <a class="nav-item" href="#/usage" data-nav="usage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>成本</span>
+          <small>09</small>
+        </a>
+      </nav>
+
+      <div class="rail-note">
+        <span class="rail-note-label">设计原则</span>
+        <p>主脑写作，副脑评审；上下文放黑板，不塞进每一句对话。</p>
+      </div>
+
+      <div class="rail-foot">
+        <div class="mode-card" id="mode-card">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <div>
+            <strong id="mode-label">读取中</strong>
+            <small id="mode-detail">正在连接本地服务</small>
+            <small id="user-label"></small>
+          </div>
+        </div>
+        <div class="rail-actions">
+          <button class="ghost-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">
+            <span class="theme-glyph" aria-hidden="true">◐</span>
+            <span id="theme-label">夜间</span>
+          </button>
+          <button class="ghost-btn" id="token-btn" type="button">
+            <span aria-hidden="true">◇</span>
+            <span>访问令牌</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <main id="main">
+        <!-- CHAT -->
+        <section id="view-chat" class="view chat-view hidden">
+          <div class="chat-layout">
+            <aside class="chat-sessions">
+              <div class="chat-sessions-head">
+                <div>
+                  <p class="eyebrow">CONVERSATIONS</p>
+                  <h2>我的对话</h2>
+                </div>
+                <button class="primary-btn small" id="chat-new" type="button">+ 新对话</button>
+              </div>
+              <div id="chat-session-list" class="chat-session-list"></div>
+            </aside>
+            <div class="chat-main">
+              <header class="chat-header">
+                <div>
+                  <p class="eyebrow">MY AGENT / 我的专属 Agent</p>
+                  <h1 id="chat-agent-name">我的 Agent</h1>
+                  <p id="chat-agent-persona" class="muted"></p>
+                </div>
+                <div id="chat-status" class="chat-status"></div>
+              </header>
+              <div id="chat-messages" class="chat-messages"></div>
+              <div class="chat-composer">
+                <label class="sr-only" for="chat-input">消息</label>
+                <textarea id="chat-input" rows="3" placeholder="想让我做什么？可生成 Word / PPT / Excel、联网搜索、读写工作区。Enter 发送，Shift+Enter 换行"></textarea>
+                <div class="chat-composer-foot">
+                  <div class="chat-composer-left">
+                    <label class="sr-only" for="chat-scene">交给团队时的场景</label>
+                    <select id="chat-scene"></select>
+                    <label class="skill-checkbox" title="允许 Agent 联网搜索并引用来源"><input id="chat-web" type="checkbox" checked><span>联网</span></label>
+                    <label class="skill-checkbox" title="允许 Agent 在设置的工作区根目录内读写文件"><input id="chat-workspace" type="checkbox"><span>工作区</span></label>
+                    <button class="ghost-btn" id="chat-upload-btn" type="button">上传资料</button>
+                    <input id="chat-upload-input" type="file" hidden accept=".txt,.md,.pdf,.docx,.xlsx,.csv,.html,.htm,.json">
+                  </div>
+                  <div class="chat-composer-right">
+                    <button class="secondary-btn small" id="chat-team-btn" type="button">交给团队</button>
+                    <button class="primary-btn small" id="chat-send" type="button">发送</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TASKS -->
+        <section id="view-tasks" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">TASKS / 任务账本</p>
+              <h1>任务</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">VISIBLE</span>
+              <strong id="tasks-count">0</strong>
+              <span class="mono">RECORDS</span>
+            </div>
+          </div>
+          <p class="page-lead">每一次交付，都有据可查。所有任务、评审、修订和产物都在这里。</p>
+          <div class="filter-bar">
+            <label class="field">
+              <span class="sr-only">搜索任务</span>
+              <input id="task-search" type="search" placeholder="搜索标题或任务描述…">
+            </label>
+            <label class="field compact-field">
+              <span class="sr-only">按状态筛选</span>
+              <select id="task-status-filter">
+                <option value="">全部状态</option>
+                <option value="succeeded">已完成</option>
+                <option value="running">执行中</option>
+                <option value="queued">排队中</option>
+                <option value="failed">失败</option>
+                <option value="canceled">已取消</option>
+              </select>
+            </label>
+            <label class="field compact-field">
+              <span class="sr-only">按场景筛选</span>
+              <select id="task-scene-filter">
+                <option value="">全部场景</option>
+              </select>
+            </label>
+            <button class="primary-btn small" id="refresh-tasks" type="button">刷新</button>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </section>
+
+        <!-- TASK DETAIL -->
+        <section id="view-task" class="view hidden">
+          <div id="task-header"></div>
+          <div class="task-layout">
+            <div class="task-main">
+              <section class="panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">TIMELINE / 协作时间线</p>
+                    <h2>时间线</h2>
+                  </div>
+                  <span class="mono" id="task-stream-state">—</span>
+                </div>
+                <ol id="task-timeline" class="timeline"></ol>
+              </section>
+              <section class="panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">FINAL DRAFT / 终稿结构</p>
+                    <h2>终稿</h2>
+                  </div>
+                  <span class="mono" id="task-outline-meta"></span>
+                </div>
+                <div id="task-outline" class="outline"></div>
+              </section>
+              <section class="panel" id="task-feedback-panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">FEEDBACK / 反馈</p>
+                    <h2>反馈</h2>
+                  </div>
+                  <span class="mono" id="feedback-meta"></span>
+                </div>
+                <div class="feedback-form">
+                  <div class="feedback-choices">
+                    <button class="chip" type="button" data-feedback-adopted="true" aria-pressed="true">已采纳</button>
+                    <button class="chip" type="button" data-feedback-adopted="false" aria-pressed="false">需修改</button>
+                  </div>
+                  <label class="field compact-field">
+                    <span class="sr-only">评分</span>
+                    <select id="feedback-rating">
+                      <option value="5">5 分 · 很好</option>
+                      <option value="4">4 分 · 可用</option>
+                      <option value="3">3 分 · 一般</option>
+                      <option value="2">2 分 · 需大改</option>
+                      <option value="1">1 分 · 不可用</option>
+                    </select>
+                  </label>
+                  <label class="field grow">
+                    <span class="sr-only">反馈内容</span>
+                    <input id="feedback-comment" type="text" placeholder="哪一点最有用，或最需要改？">
+                  </label>
+                  <button class="primary-btn small" id="feedback-submit" type="button">提交反馈</button>
+                </div>
+                <div id="feedback-list" class="feedback-list"></div>
+              </section>
+            </div>
+            <aside class="task-side">
+              <div class="side-tabs" id="task-tabs" role="tablist" aria-label="任务详情面板">
+                <button class="tab-btn active" data-tab="artifacts" role="tab" type="button">产物</button>
+                <button class="tab-btn" data-tab="reviews" role="tab" type="button">评审</button>
+                <button class="tab-btn" data-tab="blackboard" role="tab" type="button">黑板</button>
+                <button class="tab-btn" data-tab="team" role="tab" type="button">团队</button>
+              </div>
+              <div id="task-side-content" class="panel side-panel"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="view-skills" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">SKILLS / 技能市场</p>
+              <h1>技能</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">ENABLED</span>
+              <strong id="skills-count">0</strong>
+              <span class="mono">SKILLS</span>
+            </div>
+          </div>
+          <p class="page-lead">每个技能都是一个自描述的 SKILL.md；任务开始时只注入最相关的几个，避免系统提示词膨胀。</p>
+          <div id="skills-grid" class="skills-grid"></div>
+          <section class="panel upload-panel">
+            <div>
+              <p class="eyebrow">UPLOAD / 上传技能</p>
+              <h2>上传技能</h2>
+              <p class="muted" id="skill-upload-note">技能包需包含 SKILL.md 与 skill.py；默认关闭用户技能执行，避免任意代码风险。</p>
+            </div>
+            <div class="upload-controls">
+              <input id="skill-upload-input" type="file" accept=".zip" hidden>
+              <button class="secondary-btn" id="skill-upload-btn" type="button">选择 zip 技能包</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- KNOWLEDGE -->
+        <section id="view-knowledge" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">KNOWLEDGE / 资料库</p>
+              <h1>资料库</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">DOCS</span>
+              <strong id="knowledge-count">0</strong>
+              <span class="mono">INDEXED</span>
+            </div>
+          </div>
+          <p class="page-lead">上传 docx / pdf / md / csv / xlsx / html，系统会解析、切分、向量化；任务开始前自动检索相关片段并标注引用。</p>
+          <div class="knowledge-grid">
+            <section class="panel">
+              <p class="eyebrow">UPLOAD / 上传资料</p>
+              <h2>上传资料</h2>
+              <div class="upload-drop" id="knowledge-upload">
+                <input id="knowledge-file" type="file" accept=".txt,.md,.pdf,.docx,.xlsx,.csv,.html,.htm,.json">
+                <label for="knowledge-file" class="drop-label">
+                  <span class="drop-glyph" aria-hidden="true">＋</span>
+                  <span>选择文件</span>
+                  <small>或拖拽到这里（单文件 ≤ 20 MB）</small>
+                </label>
+              </div>
+              <div class="inline-form">
+                <label class="field grow">
+                  <span class="sr-only">资料标题</span>
+                  <input id="knowledge-title" type="text" placeholder="资料标题（可选，默认取文件名）">
+                </label>
+                <button class="primary-btn small" id="knowledge-upload-btn" type="button">解析并入库</button>
+              </div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">SEARCH / 检索</p>
+              <h2>检索</h2>
+              <div class="inline-form">
+                <label class="field grow">
+                  <span class="sr-only">搜索资料库</span>
+                  <input id="knowledge-search-input" type="search" placeholder="输入问题或关键词…">
+                </label>
+                <button class="secondary-btn small" id="knowledge-search-btn" type="button">检索</button>
+              </div>
+              <div id="knowledge-search-results" class="search-results"></div>
+            </section>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">LIBRARY / 已入库</p>
+              <h2>资料清单</h2>
+            </div>
+            <span class="mono section-note">混合检索：向量 + 关键词</span>
+          </div>
+          <div id="knowledge-docs" class="doc-list"></div>
+        </section>
+
+        <!-- USAGE -->
+        <section id="view-usage" class="view hidden">
+          <div id="usage-content"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">SETTINGS / 设置</p>
+              <h1>设置</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">MODE</span>
+              <strong id="settings-mode-value">—</strong>
+              <span class="mono">CURRENT</span>
+            </div>
+          </div>
+          <p class="page-lead">把 Agent 调成你的样子。人设、记忆和模型连接都只保存在本机。</p>
+          <div class="settings-grid">
+            <section class="panel">
+              <p class="eyebrow">PROFILE / 我的 Agent</p>
+              <h2>我的 Agent</h2>
+              <div class="settings-form">
+                <label class="field"><span>Agent 名称</span><input id="settings-agent-name" type="text" maxlength="120"></label>
+                <label class="field"><span>回答风格</span><input id="settings-response-style" type="text" maxlength="2000"></label>
+                <label class="field"><span>默认场景（交给团队时）</span><select id="settings-default-scene"></select></label>
+                <label class="field"><span>人设</span><textarea id="settings-agent-persona" rows="4" maxlength="4000"></textarea></label>
+                <label class="field"><span>长期记忆</span><textarea id="settings-memory-text" rows="5" maxlength="8000" placeholder="例如：我在做新能源出海项目；回答尽量简洁；常用模板是……"></textarea></label>
+                <label class="field"><span>工作区根目录</span><input id="settings-workspace-root" type="text" maxlength="500" placeholder="D:\work\my-project"></label>
+                <p class="muted settings-hint">Agent 只能在这个目录内列目录、读取和写入 UTF-8 文本；写文件前会先读取原文件；.env / .git / .ssh 被禁止。</p>
+                <button class="primary-btn small" id="settings-profile-save" type="button">保存设定</button>
+              </div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">MODEL / 模型连接</p>
+              <h2>模型连接</h2>
+              <p class="muted" id="settings-model-status"></p>
+              <div class="settings-form">
+                <label class="field"><span>运行模式</span>
+                  <select id="settings-demo-mode">
+                    <option value="auto">自动（有配置则真实，否则 Mock）</option>
+                    <option value="true">演示模式（Mock）</option>
+                    <option value="false">强制真实模型</option>
+                  </select>
+                </label>
+                <label class="field"><span>Base URL</span><input id="settings-base-url" type="text" placeholder="https://api.deepseek.com/v1"></label>
+                <label class="field"><span>API Key</span><input id="settings-api-key" type="password" autocomplete="off" placeholder="留空 = 保持现有 Key"></label>
+                <label class="field"><span>MAIN 模型</span><input id="settings-model-main" type="text" placeholder="deepseek-chat"></label>
+                <label class="field"><span>AUX 模型</span><input id="settings-model-aux" type="text" placeholder="留空 = 同 MAIN"></label>
+                <label class="field"><span>TOOL 模型</span><input id="settings-model-tool" type="text" placeholder="留空 = 同 MAIN"></label>
+                <div class="settings-actions">
+                  <button class="primary-btn small" id="settings-model-save" type="button">保存模型配置</button>
+                  <button class="secondary-btn small" id="settings-model-test" type="button">测试连接</button>
+                </div>
+                <div id="settings-model-result" class="settings-result"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- TEAM -->
+        <section id="view-team" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">TEAM / 团队</p>
+              <h1>团队</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">MEMBERS</span>
+              <strong id="team-count">0</strong>
+              <span class="mono">ACCOUNTS</span>
+            </div>
+          </div>
+          <p class="page-lead">每个成员一个 API Key；任务、资料库、偏好和成本按成员隔离，管理员可以查看全部。每日 token 配额在创建成员时设置，0 表示不限制。第一个成员会自动成为管理员。</p>
+          <div class="team-grid">
+            <section class="panel">
+              <p class="eyebrow">NEW MEMBER / 新成员</p>
+              <h2>创建成员</h2>
+              <div class="inline-form team-create-form">
+                <label class="field grow">
+                  <span class="sr-only">姓名</span>
+                  <input id="team-name" type="text" placeholder="姓名">
+                </label>
+                <label class="field compact-field">
+                  <span class="sr-only">角色</span>
+                  <select id="team-role">
+                    <option value="member">成员</option>
+                    <option value="admin">管理员</option>
+                  </select>
+                </label>
+                <label class="field compact-field">
+                  <span class="sr-only">每日 token 配额</span>
+                  <input id="team-quota" type="number" min="0" step="1000" value="0" placeholder="0 = 不限">
+                </label>
+                <button class="primary-btn small" id="team-create" type="button">创建</button>
+              </div>
+              <div id="team-key" class="team-key hidden"></div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">ACCESS / 访问方式</p>
+              <h2>访问方式</h2>
+              <p class="muted" id="team-mode-note">当前是本地单用户模式；创建第一个成员后自动切换为团队模式。</p>
+              <p class="muted team-hint">API Key 只显示一次；服务端只保存 SHA-256 哈希。管理员可以轮换或停用成员。</p>
+            </section>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MEMBERS / 成员</p>
+              <h2>成员</h2>
+            </div>
+            <span class="mono section-note">按创建时间排序</span>
+          </div>
+          <div id="team-list" class="team-list"></div>
+        </section>
+
+        <!-- SCENES -->
+        <section id="view-scenes" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">SCENES / 场景与专家</p>
+              <h1>场景</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">SCENES</span>
+              <strong id="scenes-count">0</strong>
+              <span class="mono">TEAMS</span>
+            </div>
+          </div>
+          <p class="page-lead">每个场景 = 主笔 + 评审团队 + 技能 + 输出契约。内置场景只读；自定义场景可在这里创建、编辑、删除，任务页会立即出现新的场景入口。</p>
+          <div id="scenes-list" class="scene-admin-grid"></div>
+          <section class="panel scene-editor-panel">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow" id="scene-form-eyebrow">NEW SCENE / 新场景</p>
+                <h2 id="scene-form-title">新增场景</h2>
+              </div>
+              <button class="ghost-btn" id="scene-form-reset" type="button">清空</button>
+            </div>
+            <div class="scene-form-grid">
+              <label class="field"><span>场景 ID</span><input id="scene-id" type="text" placeholder="marketing" maxlength="31"></label>
+              <label class="field"><span>名称</span><input id="scene-label" type="text" placeholder="营销场景" maxlength="120"></label>
+              <label class="field"><span>一句话标签</span><input id="scene-tagline" type="text" placeholder="活动 · 文案 · 增长" maxlength="200"></label>
+              <label class="field"><span>输出契约</span>
+                <select id="scene-contract">
+                  <option value="general">通用（标题 + 小节）</option>
+                  <option value="office">办公（PPT / Word / Excel）</option>
+                  <option value="aigc">AIGC（分镜）</option>
+                  <option value="coding">Coding（代码包）</option>
+                </select>
+              </label>
+              <label class="field"><span>主笔名称</span><input id="scene-main-name" type="text" placeholder="营销主笔" maxlength="120"></label>
+              <label class="field"><span>主笔档位</span>
+                <select id="scene-main-tier">
+                  <option value="main">MAIN</option>
+                  <option value="aux">AUX</option>
+                  <option value="tool">TOOL</option>
+                </select>
+              </label>
+              <label class="field span-2"><span>描述</span><textarea id="scene-description" rows="2" placeholder="这个场景解决什么问题、交付什么"></textarea></label>
+              <label class="field span-2"><span>主笔人设</span><textarea id="scene-main-persona" rows="3" placeholder="你是……，擅长……"></textarea></label>
+              <label class="field span-2"><span>示例（每行一个）</span><textarea id="scene-examples" rows="3" placeholder="为一个新品发布写一份营销方案"></textarea></label>
+              <div class="span-2 scene-reviewers">
+                <span class="mono">评审团队</span>
+                <div id="scene-reviewers"></div>
+                <button class="secondary-btn small" id="scene-add-reviewer" type="button">+ 添加评审</button>
+              </div>
+              <div class="span-2 scene-skills">
+                <span class="mono">技能（可多选）</span>
+                <div id="scene-skills" class="skill-checkboxes"></div>
+              </div>
+              <label class="field"><span>短任务跳过评审阈值（字）</span><input id="scene-skip-review" type="number" min="0" max="10000" placeholder="留空 = 不跳过"></label>
+            </div>
+            <div class="scene-form-actions">
+              <button class="primary-btn small" id="scene-save" type="button">保存场景</button>
+              <span class="mono muted" id="scene-form-mode">新建</span>
+            </div>
+          </section>
+        </section>
+
+        <!-- CANVAS -->
+        <section id="view-canvas" class="view hidden">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">CANVAS / 可配置工作台</p>
+              <h1>画布</h1>
+            </div>
+            <div class="page-head-stat">
+              <span class="mono">WIDGETS</span>
+              <strong id="canvas-widget-count">0</strong>
+              <span class="mono">ACTIVE</span>
+            </div>
+          </div>
+          <p class="page-lead">这是 Schema 驱动的自定义工作台：布局是 JSON，内容由前端组件注册表渲染。保存后只影响当前成员；可以随时恢复默认。</p>
+          <div id="canvas-grid" class="canvas-grid"></div>
+          <section class="panel canvas-editor">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">LAYOUT / 布局</p>
+                <h2>编辑布局 JSON</h2>
+              </div>
+              <span class="mono muted">ledger / composer / recent / usage / knowledge / team / skills / scenes / feedback</span>
+            </div>
+            <textarea id="canvas-layout-json" rows="10" spellcheck="false"></textarea>
+            <div class="canvas-actions">
+              <button class="primary-btn small" id="canvas-save" type="button">保存布局</button>
+              <button class="secondary-btn small" id="canvas-reset" type="button">恢复默认</button>
+              <span class="mono muted" id="canvas-layout-state"></span>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

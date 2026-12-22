@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+workspace/
+data-*/
+repro-check/
+eval/training-data.jsonl
+eval/results/
+eval/distillation/
+screenshots/*.tmp
+node_modules/
