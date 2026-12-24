@@ -44,7 +44,7 @@ def _parse_json(content: str) -> dict[str, Any] | None:
 
 def _tool_protocol(web_search: bool, workspace: bool) -> str:
     tools: list[str] = [
-        'office_generate: {"kind":"docx|pptx|xlsx","title":"...","subtitle":"...","summary":"...","sections":[{"heading":"...","paragraphs":["..."],"bullets":["..."],"table":{"headers":["..."],"rows":[["..."]]}}]}',
+        'office_generate: {"kind":"docx|pptx|xlsx|html","title":"...","subtitle":"...","summary":"...","sections":[{"heading":"...","paragraphs":["..."],"bullets":["..."],"table":{"headers":["..."],"rows":[["..."]]},"image":{"query":"图片搜索词","page":"网页地址","caption":"图片说明"}}],"images":[{"query":"..."}],"style":"magazine|swiss"}',
     ]
     if web_search:
         tools.append('web_search: {"query":"...","max_results":5}')
@@ -69,7 +69,7 @@ def _tool_protocol(web_search: bool, workspace: bool) -> str:
 最多调用 {MAX_STEPS} 次工具；不要重复同一个调用。
 
 【使用规则】
-1. 用户要 Word / PPT / Excel 时，直接调用 office_generate，不要只回复「请交给团队」。sections 至少有一个 heading，并带 paragraphs、bullets 或 table 之一。Excel 请把数据放在 table 里。
+1. 用户要 Word / PPT / Excel 时，直接调用 office_generate，不要只回复「请交给团队」。sections 至少有一个 heading，并带 paragraphs、bullets、table 或 image 之一。Excel 请把数据放在 table 里。用户要 Guizang / 归藏风格 / 网页 PPT 时用 kind=html，并可用 style=magazine 或 swiss。用户要配图/图片/插图时，在相关 section 的 image 中给出 query 和 caption；如果用户给了网页链接并要“从网页抓图”，用 image.page 填入该链接；不要编造图片 URL；PPT 建议 2-4 张，没有合适图片时宁可不放。
 2. 你确实拥有 web_search / web_fetch 工具，不要说自己没有联网能力。用户要求联网、搜索、天气、新闻、最新/最近/今天/当前、价格、汇率、赛事、政策、官网/链接时，必须调用 web_search；如果系统已经给出预取结果，直接使用。query 用简洁关键词，例如用户说“帮我整理上海最近7天天气”时用“上海 天气预报 7天”，不要复制整句口语。搜索结果只有标题和摘要；需要具体数据（例如天气表、新闻正文、价格）时，用 web_fetch 打开最相关的 1-2 个链接。预取结果中如果已经包含网页正文，直接使用，不要再重复抓取。引用来源用 [1]、[2]，并在最终回答末尾列出对应 URL。
 3. 用户明确要求读取或修改工作区文件时才调用 workspace_*；写文件前先 workspace_read 看原内容，不要覆盖未确认的重要文件；不要修改 .env、.git、.ssh；不要执行 shell。
 4. 工具失败时，把失败原因告诉用户，并给出下一步建议；不要编造工具结果。

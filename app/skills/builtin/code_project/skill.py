@@ -45,7 +45,7 @@ def _readme(draft: dict[str, Any], title: str) -> str:
     lines += [
         "## 说明",
         "",
-        "本目录由专属 Agent 平台生成。代码未在平台内执行，请先在本地环境复核依赖与安全设置。",
+        "本目录由 Zode-Agent 平台生成。代码未在平台内执行，请先在本地环境复核依赖与安全设置。",
         "",
     ]
     return "\n".join(lines)

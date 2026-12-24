@@ -18,6 +18,7 @@ SKILL_BY_KIND = {
     "docx": "docx_generator",
     "pptx": "pptx_generator",
     "xlsx": "xlsx_generator",
+    "html": "guizang_ppt",
 }
 
 
@@ -77,7 +78,7 @@ def generate_office(
 ) -> dict[str, Any]:
     kind = str(arguments.get("kind") or "docx").lower().lstrip(".")
     if kind not in SKILL_BY_KIND:
-        raise ToolError("kind 必须是 docx、pptx 或 xlsx")
+        raise ToolError("kind 必须是 docx、pptx、xlsx 或 html")
     title = str(arguments.get("title") or "未命名交付物").strip()[:120] or "未命名交付物"
     sections = arguments.get("sections")
     if not isinstance(sections, list) or not sections:
@@ -89,6 +90,14 @@ def generate_office(
         "sections": sections,
         "format": kind,
     }
+    images = arguments.get("images")
+    if isinstance(images, list) and images:
+        for section, image in zip(sections, images):
+            if isinstance(section, dict) and image:
+                section.setdefault(
+                    "image",
+                    image if isinstance(image, dict) else {"query": str(image)},
+                )
     if arguments.get("brand_color"):
         draft["brand_color"] = arguments["brand_color"]
     workspace = settings.data_dir / "chat" / session_id
@@ -101,6 +110,7 @@ def generate_office(
         settings=settings,
         preferences=profile,
         sources=[],
+        prompt=str(arguments.get("style") or arguments.get("prompt") or title),
     )
     try:
         specs = get_registry().execute(SKILL_BY_KIND[kind], draft, context)

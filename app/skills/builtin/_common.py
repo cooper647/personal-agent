@@ -36,7 +36,17 @@ def normalize_sections(draft: dict[str, Any]) -> list[dict[str, Any]]:
                 width = len(headers)
                 rows = [(row + [""] * width)[:width] for row in rows]
                 normalized_table = {"headers": headers, "rows": rows}
-        if not paragraphs and not bullets and not normalized_table:
+        image = item.get("image")
+        normalized_image = None
+        if isinstance(image, dict):
+            normalized_image = {
+                key: str(image.get(key) or "").strip()
+                for key in ("query", "url", "path", "page", "caption", "source")
+                if str(image.get(key) or "").strip()
+            } or None
+        elif isinstance(image, str) and image.strip():
+            normalized_image = {"query": image.strip()}
+        if not paragraphs and not bullets and not normalized_table and not normalized_image:
             continue
         result.append(
             {
@@ -44,6 +54,7 @@ def normalize_sections(draft: dict[str, Any]) -> list[dict[str, Any]]:
                 "paragraphs": paragraphs,
                 "bullets": bullets,
                 "table": normalized_table,
+                "image": normalized_image,
             }
         )
     return result
@@ -78,6 +89,8 @@ def preview_text(draft: dict[str, Any], max_sections: int = 8) -> str:
             lines.append(paragraph[:200])
         if section.get("table"):
             lines.append("（含表格）")
+        if section.get("image"):
+            lines.append("（含图片）")
     text = "\n".join(lines)
     return text[:1800]
 

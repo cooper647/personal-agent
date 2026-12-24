@@ -214,7 +214,7 @@ function showView(view, navName = null) {
     element.classList.toggle('active', element.dataset.nav === nav);
   });
   const titles = { chat: '对话', tasks: '任务账本', task: '任务详情', skills: '技能', knowledge: '资料库', usage: '成本', team: '团队', scenes: '场景', canvas: '画布', settings: '设置' };
-  document.title = `${titles[view] || '对话'} · 专属 Agent`;
+  document.title = `${titles[view] || '对话'} · Zode-Agent`;
 }
 
 async function route() {
@@ -1524,7 +1524,7 @@ function renderChatHeader() {
   const profile = state.profile || {};
   const nameEl = document.getElementById('chat-agent-name');
   const personaEl = document.getElementById('chat-agent-persona');
-  if (nameEl) nameEl.textContent = profile.agent_name || '我的 Agent';
+  if (nameEl) nameEl.textContent = profile.agent_name || 'Zode-Agent';
   if (personaEl) personaEl.textContent = profile.agent_persona || '';
   const status = document.getElementById('chat-status');
   if (!status) return;
@@ -1655,7 +1655,7 @@ function renderChatMessages() {
   if (!container) return;
   const messages = state.chatMessages || [];
   if (!messages.length) {
-    const name = state.profile?.agent_name || '我的 Agent';
+    const name = state.profile?.agent_name || 'Zode-Agent';
     const persona = state.profile?.agent_persona || '';
     container.innerHTML = `<div class="chat-empty">
       <h2>${escapeHtml(name)}</h2>

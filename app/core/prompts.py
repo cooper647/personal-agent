@@ -29,13 +29,21 @@ PLAN_SCHEMA = """{
   "chosen_approach": "选择哪个方案以及理由",
   "risks": ["风险"],
   "verification": ["验收检查"],
-  "section_plan": [{"heading": "章节标题", "goal": "这一节要完成什么", "evidence": ["需要的证据或资料"]}]
+  "section_plan": [{"heading": "章节标题", "goal": "这一节要完成什么", "evidence": ["需要的证据或资料"]}],
+  "signature": {
+    "big_idea": "一句话承诺",
+    "wow_moment": "最具体的记忆点",
+    "visual_metaphor": "视觉或结构隐喻",
+    "specific_details": ["具体细节"],
+    "anti_patterns": ["要避免的平庸模式"],
+    "acceptance": ["可验证的验收标准"]
+  }
 }"""
 
 OFFICE_SCHEMA = """{
   "title": "交付物标题",
   "subtitle": "副标题",
-  "format": "pptx | docx | xlsx",
+  "format": "pptx | docx | xlsx | html",
   "summary": "80 字以内的摘要",
   "brand_color": "#C8452D",
   "sections": [
@@ -46,6 +54,11 @@ OFFICE_SCHEMA = """{
       "table": {
         "headers": ["列 1", "列 2"],
         "rows": [["值 1", "值 2"]]
+      },
+      "image": {
+        "query": "可选：图片搜索词，例如“AI 个人助手 产品界面”",
+        "page": "可选：网页地址，从该网页抓取图片",
+        "caption": "可选：图片说明"
       }
     }
   ]
@@ -118,9 +131,12 @@ _SCENE_SCHEMAS = {
 _SCENE_RULES = {
     "office": (
         "根据用户要求选择 format：PPT/演示/幻灯片用 pptx，Word/文档/报告用 docx，"
-        "Excel/表格/数据表用 xlsx。pptx 以 bullets 为主，docx 以 paragraphs 为主，"
-        "xlsx 必须有 table。每份交付物至少 6 个章节（简单任务可 4 个），标题要具体，"
-        "不要写“背景介绍”这类空标题。"
+        "Excel/表格/数据表用 xlsx；用户明确要求网页 PPT、HTML 幻灯片、Guizang/归藏风格时用 html。"
+        "pptx 以 bullets 为主，docx 以 paragraphs 为主，xlsx 必须有 table，html 需要完整的分页内容。"
+        "如果用户要求配图/图片/插图/封面图，在相关 section 的 image 中给出 query 和 caption；"
+        "如果用户给了网页链接并要求从网页抓图，把网页地址填进 image.page；"
+        "不要编造图片 URL；PPT 建议 2-4 张与章节内容相关的图片，没有合适图片时宁可不放。"
+        "每份交付物至少 6 个章节（简单任务可 4 个），标题要具体，不要写“背景介绍”这类空标题。"
     ),
     "aigc": (
         "至少 3 场戏，每场 2-4 个镜头；镜头总时长与用户要求的时长匹配。"
@@ -232,7 +248,7 @@ def build_plan_messages(
 {scene.label}（contract={scene.contract}）；主笔：{scene.main.name}；评审：{", ".join(r.name for r in scene.reviewers) or "无"}
 
 【专家规划指令】
-{(planner_instructions or "").strip()[:8000]}
+{(planner_instructions or "").strip()[:14000]}
 
 【资料库参考】
 {format_knowledge(knowledge or [])}
@@ -252,7 +268,8 @@ def build_plan_messages(
 2. 不编造事实、数据、引用或链接；不确定的内容写进 assumptions。
 3. 如果资料库不足，把缺口写进 risks 或 verification，不要假装已有证据。
 4. 计划要与用户原始要求一致；冲突时以用户要求为准。
-5. 不要输出私密的逐字思维链；只输出结构化的计划与决策依据。"""
+5. signature 必须具体：big_idea 是一句可复述的话；wow_moment 是可感知的瞬间；anti_patterns 是主动要避免的平庸模式；acceptance 是可验证的检查。
+6. 不要输出私密的逐字思维链；只输出结构化的计划与决策依据。"""
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
@@ -311,7 +328,8 @@ def build_draft_messages(
 2. 所有内容必须自洽；不确定的信息明确写成假设，不要编造精确数据。
 3. 如果提供了资料库参考，在相关章节用 [编号] 引用；不要引用未提供的资料。
 4. 如果用户指定了页数/篇幅/格式，严格遵守。
-5. JSON 中字符串必须正确转义换行，确保可以被 json.loads 解析。"""
+5. 按计划中的 signature 实现：写出 big_idea、wow_moment、visual_metaphor；每个章节至少有一个具体细节、数字、例子或可验证行为；主动避免 anti_patterns；不要用空泛形容词凑字数。
+6. JSON 中字符串必须正确转义换行，确保可以被 json.loads 解析。"""
     if format_hint:
         system += f"\n6. 用户明确指定交付格式为 {format_hint}，format 字段必须使用该值。"
     if audience:

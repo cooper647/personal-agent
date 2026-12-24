@@ -1,4 +1,6 @@
-# 专属 Agent · 项目讲解与复现指南
+# Zode-Agent · 项目讲解与复现指南
+
+![Zode-Agent Logo](screenshots/zode-logo.png)
 
 > 一个本地优先的个人 Agent 平台：默认打开就是对话工作台；需要多 Agent 协作时，把任务「交给团队」。
 >
@@ -30,7 +32,7 @@
 
 ## 1. 项目定位
 
-**专属 Agent** 不是一个“展示型 AI 产品页”，而是一个每天能用的个人工作台：
+**Zode-Agent** 不是一个“展示型 AI 产品页”，而是一个每天能用的个人工作台：
 
 - 打开就是对话，不是营销首页；
 - 模型、人设、回答风格、长期记忆、工作区根目录都可以配置；
@@ -65,9 +67,11 @@
 | 场景路由 | ✅ | 手动 > 文件后缀/关键词规则 > TOOL 模型分类；支持自定义场景 |
 | 多 Agent 编排 | ✅ | 主笔 → 2 位 AUX 评审 → 最多 2 轮修订 → 技能交付 |
 | 场景规划 | ✅ | office / aigc / coding / reasoning 四个 planner；先计划再写 |
-| Skill 体系 | ✅ | 6 个交付技能 + 4 个规划技能；用户技能可上传（默认关闭执行） |
+| Skill 体系 | ✅ | 7 个交付技能 + 5 个规划技能 + 8 个扩展技能；用户技能可上传（默认关闭执行） |
 | 资料库 RAG | ✅ | 上传解析 → 切分 → 向量化 → 混合检索 → 任务/对话引用 |
-| 产物交付 | ✅ | `.pptx` / `.docx` / `.xlsx` / `.zip` / `.md` |
+| 产物交付 | ✅ | `.pptx` / `.docx` / `.xlsx` / `.zip` / `.md` / `.html`（Guizang） |
+| PPT 配图 | ✅ | 图片搜索 / 网页抓图 / 下载 / 压缩 / 插入；支持本地图片、URL、搜索词、网页地址；PPTX 与 Guizang HTML 都支持 |
+| Guizang HTML PPT | ✅ | 内嵌 `op7418/guizang-ppt-skill`（AGPL-3.0）；`format=html` / “网页 PPT / 归藏 / 瑞士风”时生成单文件 HTML 幻灯片 |
 | 任务事件 | ✅ | 任务级 SSE；不是逐 token 流 |
 | 成本账本 | ✅ | 按档位/场景/Agent/天聚合；最近调用明细 |
 | 团队模式 | ✅ | API Key 成员、任务/资料/偏好/成本隔离、每日配额 |
@@ -116,7 +120,7 @@
 │ L3 Agent（config/agents.yaml + prompts.py）                  │
 │ 办公主笔 / 短剧主创 / 编程主笔 / 通用助理 + 各 2 位评审      │
 ├──────────────────────────────────────────────────────────────┤
-│ L2 能力（skills/ + rag/ + core/web.py + core/workspace.py）  │
+│ L2 能力（skills/ + rag/ + core/web.py + core/images.py + core/workspace.py）  │
 │ SKILL.md 注册中心、动态匹配、内置技能、用户技能、RAG、工具   │
 ├──────────────────────────────────────────────────────────────┤
 │ L1 模型（core/gateway.py + mock_llm.py）                     │
@@ -156,6 +160,7 @@ agent-platform/
 │   │   ├── blackboard.py       # 版本化共享黑板
 │   │   ├── events.py           # 任务事件
 │   │   ├── web.py              # Bing 搜索、查询归一化、公网抓取
+│   │   ├── images.py           # 图片搜索、下载、压缩、解析
 │   │   ├── workspace.py        # 工作区安全文本读写
 │   │   ├── security.py         # 文件名/路径/zip/技能扫描/Key 哈希
 │   │   ├── envfile.py          # 设置页写 .env
@@ -164,7 +169,7 @@ agent-platform/
 │   │   ├── registry.py         # 扫描 SKILL.md、匹配、执行
 │   │   ├── runner.py           # 用户技能子进程
 │   │   ├── _sandbox_entry.py   # 子进程审计钩子
-│   │   └── builtin/            # 6 交付技能 + 4 规划技能
+│   │   └── builtin/            # 7 交付技能 + 5 规划技能 + 8 扩展技能
 │   ├── rag/                    # 解析、切分、向量、混合检索
 │   ├── services/
 │   │   ├── runtime.py          # Gateway / Registry / Knowledge 单例
@@ -178,6 +183,7 @@ agent-platform/
 │   │   └── evaluation.py       # 评测指标
 │   └── static/                 # index.html / styles.css / apple.css / app.js
 ├── config/agents.yaml          # 4 个内置场景、主笔、评审、技能
+├── third_party/                # Guizang PPT Skill（AGPL-3.0，直接内嵌）
 ├── scripts/
 │   ├── run.ps1 / run.sh
 │   ├── seed_demo.py            # 演示数据
@@ -188,7 +194,7 @@ agent-platform/
 │   └── build_distillation_data.py # 生成 teacher plan
 ├── eval/                       # 数据集、评测结果、蒸馏输出
 ├── docs/                       # 架构/设计/安全/部署/评测/路线图/技能来源/蒸馏
-├── tests/                      # 74 个测试
+├── tests/                      # 89 个测试
 ├── data/                       # 运行时数据（不要提交）
 ├── .env                        # 本机配置（不要提交）
 └── requirements*.txt
@@ -238,7 +244,7 @@ POST /api/tasks
 
 ```text
 任务
-  → 场景规划 + reasoning_planner
+  → 场景规划 + signature_planner + reasoning_planner
   → 结构化 reasoning_plan
   → 黑板 reasoning_plan
   → 主笔初稿参考计划
@@ -362,7 +368,7 @@ Invoke-RestMethod http://127.0.0.1:8010/api/health
 ### 8.2 首次使用
 
 1. 打开左侧「设置」：
-   - 「我的 Agent」：名称、人设、回答风格、默认场景、长期记忆、工作区根目录；
+   - 「Zode-Agent」：名称、人设、回答风格、默认场景、长期记忆、工作区根目录；
    - 「模型连接」：Base URL、API Key、MAIN/AUX/TOOL 模型；保存后点「测试连接」。
 2. 回到「对话」：
    - 直接聊天；
@@ -383,7 +389,7 @@ Invoke-RestMethod http://127.0.0.1:8010/api/health
 python -m pytest -q
 ```
 
-当前应为 **74 passed**。测试使用临时数据目录和 Mock，不会调用真实模型，也不会改当前 `data/`。
+当前应为 **89 passed**。测试使用临时数据目录和 Mock，不会调用真实模型，也不会改当前 `data/`。
 
 ### 9.2 演示数据（可选）
 
@@ -515,7 +521,7 @@ Remove-Item -Force E:\dshwork\agent-platform\data\seed.json
 
 ## 12. 验证清单
 
-- [ ] `python -m pytest -q` 通过（当前 74 个）。
+- [ ] `python -m pytest -q` 通过（当前 89 个）。
 - [ ] `GET /api/health` 返回 `status: ok`，`demo_mode` 符合预期。
 - [ ] `/#/chat` 能发消息；`/#/settings` 能读/存 Agent 设定。
 - [ ] 设置真实模型后，`/api/health` 显示 `demo_mode: false`；对话不再返回 Mock 文案。
@@ -571,7 +577,7 @@ A：当前只做到“规划/teacher plan 数据生成 + 导出”；LoRA/DPO �
 - 当前实例：<http://127.0.0.1:8010>
 - 当前模型：真实模式，DeepSeek-V4.1-Flash
 - 当前数据：保留 2 个对话、1 个任务；不要直接删除 `data/` 或 `.env`
-- 测试：74 passed
+- 测试：89 passed
 - 当前目录不是 git 仓库
 
 ### 已知限制
@@ -583,7 +589,8 @@ A：当前只做到“规划/teacher plan 数据生成 + 导出”；LoRA/DPO �
 - Docker/K8s 清单未做容器实测；
 - Office 模板仍使用纸墨配色，UI 是 Apple-inspired 主题；
 - 蒸馏只做到规划和 teacher plan 数据，没有 LoRA/DPO 训练；
-- 没有完整 JSON Schema 布局重构和组件市场。
+- 没有完整 JSON Schema 布局重构和组件市场；
+- 内嵌 Guizang PPT Skill（AGPL-3.0），因此整体按 AGPL-3.0 分发，见 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`。
 
 ---
 
@@ -598,6 +605,8 @@ A：当前只做到“规划/teacher plan 数据生成 + 导出”；LoRA/DPO �
 - [ROADMAP](docs/ROADMAP.md)：对照方案 Phase 1–4 与第十四章
 - [SKILL_SOURCES](docs/SKILL_SOURCES.md)：高星仓库、星数、许可与内嵌方式
 - [DISTILLATION](docs/DISTILLATION.md)：规划技能、teacher plan 数据与训练边界
+- [BRAND](docs/BRAND.md)：Zode-Agent Logo、颜色与使用规范
+- [GPT6_PROMPT_RESEARCH](docs/GPT6_PROMPT_RESEARCH.md)：GPT-6.3 Astra 公开提示词研究与惊艳质量映射
 - [REPRODUCE](docs/REPRODUCE.md)：更详细的复现与故障排查
 
 ---

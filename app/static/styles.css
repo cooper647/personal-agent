@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   专属 Agent — editorial workbench theme
+   Zode-Agent — editorial workbench theme
    Paper, ink, vermilion. No neon gradients, no glass cards.
    ------------------------------------------------------------------ */
 :root {
@@ -194,6 +194,14 @@ p { margin: 0; }
   font-weight: 700;
   box-shadow: 3px 3px 0 rgba(27, 26, 23, 0.16);
   transform: rotate(-2deg);
+}
+
+img.brand-mark {
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.22);
 }
 
 .brand-text { display: flex; flex-direction: column; gap: 2px; }

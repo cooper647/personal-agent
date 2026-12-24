@@ -10,6 +10,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
+from app.core.images import resolve_image
 from app.skills.base import SkillContext
 from app.skills.builtin._common import (
     artifact,
@@ -89,7 +90,7 @@ def _add_footer(slide, total: int, index: int, accent: str, scene_label: str) ->
         Inches(7.1),
         Inches(5.0),
         Inches(0.25),
-        f"专属 Agent · {scene_label}",
+        f"Zode-Agent · {scene_label}",
         size=8,
         color=MUTED,
     )
@@ -141,6 +142,35 @@ def _add_bullets(
         run.font.name = BODY_FONT
         run.font.size = Pt(font_size)
         run.font.color.rgb = _rgb(INK)
+
+
+def _add_image(slide, path: str, left, top, width, height):
+    try:
+        picture = slide.shapes.add_picture(str(path), left, top, width=width)
+        if picture.height > height:
+            picture._element.getparent().remove(picture._element)
+            picture = slide.shapes.add_picture(str(path), left, top, height=height)
+        return picture
+    except Exception:  # noqa: BLE001 - an unusable image should not fail the deck
+        return None
+
+
+def _add_image_caption(slide, image: dict[str, Any], left, top, width) -> None:
+    caption = str(image.get("caption") or "").strip()
+    if not caption:
+        return
+    _textbox(
+        slide,
+        left,
+        top,
+        width,
+        Inches(0.28),
+        caption[:80],
+        font=BODY_FONT,
+        size=8,
+        color=MUTED,
+        line_spacing=1.0,
+    )
 
 
 def _add_table(slide, table_data: dict[str, Any], left, top, width, height, accent: str) -> None:
@@ -249,7 +279,7 @@ def _cover(prs, draft: dict[str, Any], accent: str, scene_label: str):
         Inches(5.85),
         Inches(10.0),
         Inches(0.4),
-        f"{date.today().isoformat()}  ·  由专属 Agent 平台生成  ·  可继续编辑",
+        f"{date.today().isoformat()}  ·  由 Zode-Agent 平台生成  ·  可继续编辑",
         font=BODY_FONT,
         size=10,
         color=MUTED,
@@ -265,6 +295,7 @@ def _content_slide(
     scene_label: str,
     bullets: list[str],
     table_data: dict[str, Any] | None,
+    image: dict[str, Any] | None = None,
 ):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     _background(slide, PAPER)
@@ -294,7 +325,24 @@ def _content_slide(
         bold=True,
     )
     _rect(slide, Inches(0.8), Inches(1.78), Inches(1.2), Inches(0.04), accent)
-    if table_data:
+    if image and table_data:
+        _add_bullets(slide, Inches(0.82), Inches(2.02), Inches(5.5), Inches(4.6), bullets, accent, 15)
+        _add_table(
+            slide,
+            table_data,
+            Inches(6.55),
+            Inches(2.05),
+            Inches(5.9),
+            Inches(2.55),
+            accent,
+        )
+        _add_image(slide, image["path"], Inches(6.55), Inches(4.9), Inches(5.9), Inches(1.8))
+        _add_image_caption(slide, image, Inches(6.55), Inches(6.75), Inches(5.9))
+    elif image:
+        _add_bullets(slide, Inches(0.82), Inches(2.05), Inches(6.0), Inches(4.7), bullets, accent, 17)
+        _add_image(slide, image["path"], Inches(6.9), Inches(2.05), Inches(5.55), Inches(3.95))
+        _add_image_caption(slide, image, Inches(6.9), Inches(6.1), Inches(5.55))
+    elif table_data:
         _add_bullets(slide, Inches(0.82), Inches(2.02), Inches(6.0), Inches(4.6), bullets, accent, 16)
         _add_table(
             slide,
@@ -329,9 +377,12 @@ def run(draft: dict[str, Any], ctx: SkillContext) -> list[dict[str, Any]]:
             paragraph[:150] for paragraph in section["paragraphs"][:6]
         ]
         table_data = section.get("table")
+        image = resolve_image(section.get("image"), ctx, stem=f"section-{index}")
         if table_data and bullets:
             slides.append(
-                _content_slide(prs, section, index, accent, scene_label, bullets[:4], table_data)
+                _content_slide(
+                    prs, section, index, accent, scene_label, bullets[:4], table_data, image
+                )
             )
             remaining = bullets[4:]
             if remaining:
@@ -351,6 +402,7 @@ def run(draft: dict[str, Any], ctx: SkillContext) -> list[dict[str, Any]]:
                         scene_label,
                         chunk,
                         table_data if chunk_index == 0 else None,
+                        image if chunk_index == 0 else None,
                     )
                 )
 
@@ -388,7 +440,7 @@ def run(draft: dict[str, Any], ctx: SkillContext) -> list[dict[str, Any]]:
 
     path = unique_path(ctx.outputs, safe_stem(title), ".pptx")
     prs.core_properties.title = title
-    prs.core_properties.author = "专属 Agent"
+    prs.core_properties.author = "Zode-Agent"
     prs.save(str(path))
     return [
         artifact(

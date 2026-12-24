@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Zode-Agent">
+  <defs>
+    <linearGradient id="zode-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2997FF"/>
+      <stop offset="0.55" stop-color="#0071E3"/>
+      <stop offset="1" stop-color="#5E5CE6"/>
+    </linearGradient>
+    <radialGradient id="zode-glow" cx="0" cy="0" r="1" gradientTransform="translate(20 14) rotate(48) scale(40)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#zode-bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#zode-glow)"/>
+  <path d="M19 20.5H45L19 43.5H45" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="20.5" r="3.2" fill="#FFD60A"/>
+  <circle cx="19" cy="43.5" r="3.2" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="47.5" cy="47.5" r="1.6" fill="#FFD60A" fill-opacity="0.9"/>
+</svg>

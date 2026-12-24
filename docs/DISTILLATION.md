@@ -18,6 +18,7 @@
 - `aigc_planner`：短剧/漫剧的钩子、人物动机、情绪曲线、分镜与连续性。
 - `coding_planner`：需求/验收、接口、测试、安全、文件结构与交付。
 - `reasoning_planner`：跨场景的通用规划框架。
+- `signature_planner`：惊艳质量规划（一句话承诺、记忆点、视觉/结构隐喻、反模式、验收）；参考公开的 GPT-6.3 Astra 提示词研究。
 
 公开方法来源：Plan-and-Solve、ReAct、Self-Consistency、Reflexion、Tree of Thoughts，以及 `dair-ai/Prompt-Engineering-Guide` 的公开提示方法索引。详细仓库/许可见 [SKILL_SOURCES.md](SKILL_SOURCES.md)。
 

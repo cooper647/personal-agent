@@ -28,7 +28,7 @@
 │ 办公主笔 / 短剧主创 / 编程主笔 / 通用助理 + 各 2 位评审         │
 ├──────────────────────────────────────────────────────────────┤
 │ L2 能力（skills/ + rag/）                                    │
-│ SKILL.md 注册中心、动态匹配、内置交付技能 + 规划技能、用户技能子进程；RAG │
+│ SKILL.md 注册中心、动态匹配、交付/规划/扩展技能、Guizang HTML、图片搜索、用户技能子进程；RAG │
 ├──────────────────────────────────────────────────────────────┤
 │ L1 模型（core/gateway.py + mock_llm.py）                     │
 │ MAIN / AUX / TOOL 三档、重试/降级、计量、预算；Mock 可离线      │
@@ -319,11 +319,36 @@ Embedding 优先用 API；失败或未配置时回退本地哈希向量。
 
 ## 10.4 场景规划与蒸馏
 
-- 规划技能：`office_planner` / `aigc_planner` / `coding_planner` + 通用 `reasoning_planner`，均以 `role: planner` 声明，只提供规划指令，不产出交付文件。
+- 规划技能：`office_planner` / `aigc_planner` / `coding_planner` + 通用 `reasoning_planner` + 惊艳质量 `signature_planner`，均以 `role: planner` 声明，只提供规划指令，不产出交付文件。
 - 编排：技能匹配后显式加入对应场景规划 + 通用规划；`_reasoning_plan()` 调 MAIN 档生成 `PLAN_SCHEMA` JSON，写入黑板 `reasoning_plan`，发出 `reasoning.plan` 事件。
 - 草稿：`build_draft_messages(..., reasoning_plan=...)` 把计划作为参考注入；计划失败时回退原流程，不阻塞任务；`params.fast=true` 跳过规划。
 - 蒸馏数据：`scripts/export_training_data.py` 导出终稿/评审/反馈/`reasoning_plan`；`scripts/build_distillation_data.py` 用配置的 MAIN 模型生成 teacher plan JSONL（chat messages 格式）。
 - 方法来源：公开的 Plan-and-Solve、ReAct、Self-Consistency、Reflexion、Tree of Thoughts 与 `dair-ai/Prompt-Engineering-Guide`；不抓取闭源模型私有思维链。仓库/许可见 `docs/SKILL_SOURCES.md`，数据流程见 `docs/DISTILLATION.md`。
+
+## 10.5 扩展技能
+
+- `role: extension` 的 builtin 技能不参与普通 top-k 主技能匹配；编排器按 `triggers` 关键词显式追加。
+- 扩展技能与主交付技能并行执行：主技能产出核心文件，扩展技能追加额外文件（数据分析、研究简报、剧本、提示词、代码评审、安全审查、测试计划、会议纪要）。
+- 扩展失败不会让任务失败；会发出 `warning` 并跳过。
+- `AGENT_EXTENSION_SKILLS=true` 开启（默认）；关闭后只保留主交付与规划。
+- 当前扩展清单：`office_data_analyst`、`office_research_brief`、`aigc_script_writer`、`aigc_video_prompt`、`coding_code_review`、`coding_security_audit`、`coding_test_plan`、`general_meeting_notes`。
+
+## 10.6 Guizang HTML 幻灯片
+
+- 上游 `third_party/guizang-ppt-skill/` 为 AGPL-3.0；项目整体按 AGPL-3.0 分发。
+- `format=html`（或 prompt 含“网页 PPT / 归藏 / Guizang / 瑞士风”）时，office 主交付选择 `guizang_ppt`。
+- 适配器读取上游 `assets/template.html` 或 `template-swiss.html`，只替换 `#deck`、标题和 `SPEAKER_NOTES`，保留翻页/演讲者模式/主题/动效。
+- 输出单文件 HTML；默认杂志风，prompt 含“瑞士 / Swiss / 国际主义”时切换瑞士风。
+- 对话工具 `office_generate` 也支持 `kind=html` 与 `style=magazine|swiss`。
+
+## 10.7 PPT 配图
+
+- `app/core/images.py` 提供 Bing 图片搜索、网页抓图、下载、SSRF 校验、JPEG 压缩与本地图片解析。
+- office 草稿的 section 可带 `image`：`query`（搜索词）、`url`、`path`（工作区本地图片）、`page`（网页地址，抓取页面中的图片）、`caption`。
+- `pptx_generator` 与 `guizang_ppt` 在生成时解析图片；PPTX 插入图片 shape，Guizang HTML 以 data URI 内嵌，保持单文件。
+- 图片失败时跳过，不影响文字交付；下载上限 8MB，统一缩到 1600px 内。
+- 图片搜索复用 `AGENT_WEB_SEARCH_ENABLED`；关闭后只支持本地图片/URL。
+- 当前不做 AI 图片生成；需要时可再接图像生成 API。
 
 ## 11. 事件与 SSE
 

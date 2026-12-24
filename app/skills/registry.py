@@ -170,6 +170,7 @@ class SkillRegistry:
             skill
             for skill in self._skills.values()
             if skill.enabled
+            and skill.manifest.get("role") not in {"planner", "extension"}
             and (
                 not skill.scenes
                 or scene in skill.scenes

@@ -119,7 +119,7 @@ def run(draft: dict[str, Any], ctx: SkillContext) -> list[dict[str, Any]]:
         _auto_width(worksheet)
 
     workbook.properties.title = title
-    workbook.properties.creator = "专属 Agent"
+    workbook.properties.creator = "Zode-Agent"
     path = unique_path(ctx.outputs, safe_stem(title), ".xlsx")
     workbook.save(str(path))
     return [

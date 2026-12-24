@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 
 SceneName = Literal["auto", "office", "aigc", "coding", "general"]
-ArtifactFormat = Literal["pptx", "docx", "xlsx"]
+ArtifactFormat = Literal["pptx", "docx", "xlsx", "html"]
 
 
 class TaskParams(BaseModel):
@@ -240,7 +240,7 @@ class ChatReplyOut(BaseModel):
 
 
 class ProfileOut(BaseModel):
-    agent_name: str = "我的 Agent"
+    agent_name: str = "Zode-Agent"
     agent_persona: str = ""
     response_style: str = ""
     default_scene: str = "general"

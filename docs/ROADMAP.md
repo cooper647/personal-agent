@@ -51,7 +51,10 @@
 | 满意度反馈回流 | ✅/⚠️ | 任务详情可提交采纳/评分/评论，落 `task_feedback` 并进入总览统计；DPO 数据构造未做 |
 | 个人对话工作台 | ✅ | 默认入口：多会话、历史消息、直接对话、资料库检索、交给团队 |
 | 对话工具调用 | ✅ | Office 生成、Bing 联网搜索 + 网页正文抓取、工作区读写；JSON 工具协议，最多 4 步 |
-| 场景规划技能 | ✅ | office / aigc / coding / reasoning 四个 planner；先产出可审计计划再写初稿 |
+| 场景规划技能 | ✅ | office / aigc / coding / reasoning + signature 五个 planner；先产出可审计计划再写初稿 |
+| 场景扩展技能 | ✅ | 8 个扩展技能按关键词追加：数据分析、研究简报、剧本、提示词、代码评审、安全审查、测试计划、会议纪要 |
+| Guizang HTML PPT | ✅ | 直接内嵌 `op7418/guizang-ppt-skill`（AGPL-3.0）；杂志风 / 瑞士风单文件 HTML；对话与任务均支持 |
+| PPT 配图 | ✅ | Bing 图片搜索 / 网页抓图 / 下载 / 压缩 / 插入；本地图片、URL、搜索词、网页地址；PPTX 与 Guizang HTML 都支持 |
 | 蒸馏数据 | ✅/⚠️ | `reasoning_plan` 入黑板；导出包含计划；teacher plan JSONL 脚本已提供；训练编排未做 |
 | Markdown 渲染 | ✅ | 前端渲染粗体/列表/链接/代码块；提示词约束少用 `**` 和 `-` |
 | Apple-inspired UI | ✅ | 系统字体、毛玻璃侧栏、白色圆角卡片、蓝色主操作、iMessage 式对话气泡、暗色模式；`apple.css` 覆盖层 |
@@ -84,7 +87,8 @@
 - 个人工作台：默认对话入口、会话历史、Agent 人设/记忆、模型连接设置（写 `.env` + 热加载）、演示模式标注；首页不再使用产品介绍式 hero。
 - Apple-inspired UI：系统字体、毛玻璃侧栏、白色圆角卡片、蓝色主操作、iMessage 式气泡、暗色模式；页面主标题收敛为功能名。
 - 对话工具：`office_generate` 直接生成 docx/pptx/xlsx；`web_search` + `web_fetch` 搜索并抓取正文；`workspace_*` 受限工作区读写；Markdown 渲染修复。
-- 场景规划与蒸馏：`office_planner` / `aigc_planner` / `coding_planner` / `reasoning_planner`；规划写入 `reasoning_plan`；teacher plan 数据脚本。
+- 场景规划与蒸馏：`office_planner` / `aigc_planner` / `coding_planner` / `reasoning_planner` / `signature_planner`；规划写入 `reasoning_plan`；teacher plan 数据脚本。
+- 扩展技能：`office_data_analyst`、`office_research_brief`、`aigc_script_writer`、`aigc_video_prompt`、`coding_code_review`、`coding_security_audit`、`coding_test_plan`、`general_meeting_notes`。
 
 ## 接下来最值得做的 7 件事（按优先级）
 

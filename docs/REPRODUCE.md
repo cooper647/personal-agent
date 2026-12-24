@@ -6,14 +6,14 @@
 
 ## 1. 这个项目是什么
 
-**专属 Agent** 是一个本地优先的个人 Agent 平台，默认打开就是对话工作台；需要多 Agent 协作时，再把任务“交给团队”。
+**Zode-Agent** 是一个本地优先的个人 Agent 平台，默认打开就是对话工作台；需要多 Agent 协作时，再把任务“交给团队”。
 
 它把下面几层放在一个仓库里：
 
 1. **LLM 接入层**：OpenAI 兼容协议，MAIN / AUX / TOOL 三档模型，重试、降级、预算、token 计量、成本估算。
 2. **场景与专家**：办公 / AIGC 短剧 / Coding / 通用四个内置场景；每个场景有主笔、2 位评审、技能和 JSON 输出契约；支持自定义场景。
 3. **多 Agent 编排**：路由 → 资料检索 → 技能匹配 → 场景规划 → 主笔初稿 → 并行评审 → 修订 → 技能生成 → 交付。
-4. **Skill 体系**：`SKILL.md` 自描述；6 个交付技能 + 4 个规划技能；支持用户上传技能（默认关闭执行）。
+4. **Skill 体系**：`SKILL.md` 自描述；7 个交付技能 + 5 个规划技能 + 8 个扩展技能；支持用户上传技能（默认关闭执行）；内嵌 Guizang PPT Skill（AGPL-3.0）。
 5. **对话 Agent 工具**：模型可以通过 JSON 工具协议调用 Office 生成、联网搜索/网页抓取、工作区读写。
 6. **资料库 RAG**：上传/解析/切分/向量化/混合检索；任务和对话都会引用。
 7. **个人设定与团队**：Agent 名称/人设/记忆/工作区；成员 API Key、数据隔离、每日 token 配额。
@@ -76,7 +76,7 @@ agent-platform/
 │   │   └── builtin/            # 10 个内置技能
 │   │       ├── pptx_generator / docx_generator / xlsx_generator
 │   │       ├── storyboard_exporter / code_project / markdown_exporter
-│   │       └── office_planner / aigc_planner / coding_planner / reasoning_planner
+│   │       └── office_planner / aigc_planner / coding_planner / reasoning_planner / signature_planner
 │   ├── rag/                    # 解析、切分、向量、混合检索
 │   ├── services/
 │   │   ├── runtime.py          # Gateway / Registry / Knowledge 单例
@@ -90,6 +90,7 @@ agent-platform/
 │   │   └── evaluation.py       # 评测指标
 │   └── static/                 # index.html / styles.css / apple.css / app.js / favicon
 ├── config/agents.yaml          # 4 个内置场景、主笔、评审、技能
+├── third_party/                # Guizang PPT Skill（AGPL-3.0，直接内嵌）
 ├── scripts/
 │   ├── run.ps1 / run.sh        # 启动脚本
 │   ├── seed_demo.py            # 演示数据
@@ -100,7 +101,7 @@ agent-platform/
 │   └── build_distillation_data.py # 生成 teacher plan
 ├── eval/                       # 数据集、评测结果、蒸馏输出
 ├── docs/                       # 架构/设计/安全/部署/评测/路线图/技能来源/蒸馏
-├── tests/                      # 74 个测试
+├── tests/                      # 89 个测试
 ├── data/                       # 运行时数据（不要提交）
 ├── .env                        # 本机配置（不要提交）
 └── requirements*.txt
@@ -252,7 +253,7 @@ Invoke-RestMethod http://127.0.0.1:8010/api/health
 ### 4.6 首次使用
 
 1. 打开左侧「设置」：
-   - 「我的 Agent」：名称、人设、回答风格、默认场景、长期记忆、工作区根目录；
+   - 「Zode-Agent」：名称、人设、回答风格、默认场景、长期记忆、工作区根目录；
    - 「模型连接」：Base URL、API Key、MAIN/AUX/TOOL 模型；保存后可点「测试连接」。
 2. 回到「对话」：
    - 直接聊天；
@@ -268,7 +269,7 @@ Invoke-RestMethod http://127.0.0.1:8010/api/health
 python -m pytest -q
 ```
 
-当前应为 **74 passed**。测试使用临时数据目录和演示模式，不会调用真实模型，也不会改当前 `data/`。
+当前应为 **89 passed**。测试使用临时数据目录和演示模式，不会调用真实模型，也不会改当前 `data/`。
 
 ### 4.8 灌入演示数据（可选）
 
@@ -402,7 +403,7 @@ Remove-Item -Force E:\dshwork\agent-platform\data\seed.json
 
 ## 7. 验证清单
 
-- [ ] `python -m pytest -q` 通过（当前 74 个）。
+- [ ] `python -m pytest -q` 通过（当前 89 个）。
 - [ ] `GET /api/health` 返回 `status: ok`，`demo_mode` 符合预期。
 - [ ] `/#/chat` 能发消息；`/#/settings` 能读/存 Agent 设定。
 - [ ] 设置真实模型后，`/api/health` 显示 `demo_mode: false`；对话不再返回 Mock 文案。
@@ -456,5 +457,5 @@ A：当前只做到“规划/teacher plan 数据生成 + 导出”；LoRA/DPO �
 - 当前实例：<http://127.0.0.1:8010>
 - 当前模型：真实模式，DeepSeek-V4.1-Flash
 - 当前数据：保留 2 个对话、1 个任务；不要直接删除 `data/` 或 `.env`
-- 测试：74 passed
+- 测试：89 passed
 - 关键文档：[README](../README.md)、[ARCHITECTURE](ARCHITECTURE.md)、[SECURITY](SECURITY.md)、[DESIGN](DESIGN.md)、[SKILL_SOURCES](SKILL_SOURCES.md)、[DISTILLATION](DISTILLATION.md)

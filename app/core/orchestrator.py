@@ -161,7 +161,11 @@ class Orchestrator:
             # Scene-specific planners + the universal reasoning planner are
             # advisory skills: they shape the plan/draft prompt but are not
             # executed as file-producing deliverable skills.
-            for planner_name in (f"{scene.contract}_planner", "reasoning_planner"):
+            for planner_name in (
+                f"{scene.contract}_planner",
+                "signature_planner",
+                "reasoning_planner",
+            ):
                 manifest = self.registry.get(planner_name)
                 if (
                     manifest is not None
@@ -169,6 +173,29 @@ class Orchestrator:
                     and all(item.name != manifest.name for item in selected)
                 ):
                     selected.append(manifest)
+            if self.settings.extension_skills_enabled:
+                prompt_lower = task.prompt.lower()
+                for skill in self.registry.list():
+                    if (
+                        not skill.enabled
+                        or skill.manifest.get("role") != "extension"
+                    ):
+                        continue
+                    if (
+                        skill.scenes
+                        and scene.contract not in skill.scenes
+                        and "*" not in skill.scenes
+                        and "system" not in skill.scenes
+                    ):
+                        continue
+                    triggers = [
+                        str(item).lower()
+                        for item in (skill.manifest.get("triggers") or [])
+                    ]
+                    if triggers and not any(item in prompt_lower for item in triggers):
+                        continue
+                    if all(item.name != skill.name for item in selected):
+                        selected.append(skill)
             selected_names = [skill.name for skill in selected]
             self._update_task(task_id, skills_used=selected_names)
             emit_event(
@@ -715,6 +742,7 @@ class Orchestrator:
                 "pptx": "pptx_generator",
                 "docx": "docx_generator",
                 "xlsx": "xlsx_generator",
+                "html": "guizang_ppt",
             }
             preferred = mapping.get(str(draft.get("format") or "docx"), "docx_generator")
         elif scene == "aigc":
@@ -761,9 +789,12 @@ class Orchestrator:
         extensions = [
             skill.name
             for skill in selected
-            if skill.source == "user"
-            and skill.enabled
+            if skill.enabled
             and skill.name != primary
+            and (
+                skill.source == "user"
+                or skill.manifest.get("role") == "extension"
+            )
         ]
         context = SkillContext(
             task_id=task.id,
@@ -772,6 +803,7 @@ class Orchestrator:
             settings=self.settings,
             preferences=preferences,
             sources=knowledge,
+            prompt=task.prompt,
         )
         records: list[Artifact] = []
         executed: list[str] = []
@@ -878,9 +910,9 @@ class Orchestrator:
         if scene.contract == "office":
             hint = task.params.get("format")
             fmt = str(result.get("format") or "").lower()
-            if fmt not in {"pptx", "docx", "xlsx"}:
+            if fmt not in {"pptx", "docx", "xlsx", "html"}:
                 fmt = self._detect_office_format(task.prompt, hint)
-            if hint in {"pptx", "docx", "xlsx"}:
+            if hint in {"pptx", "docx", "xlsx", "html"}:
                 fmt = hint
             result["format"] = fmt
             result["subtitle"] = str(result.get("subtitle") or "")
@@ -972,9 +1004,18 @@ class Orchestrator:
 
     @staticmethod
     def _detect_office_format(prompt: str, hint: str | None) -> str:
-        if hint in {"pptx", "docx", "xlsx"}:
+        if hint in {"pptx", "docx", "xlsx", "html"}:
             return hint
         low = prompt.lower()
+        if (
+            "html" in low
+            or "网页ppt" in low
+            or "网页 ppt" in low
+            or "网页幻灯片" in prompt
+            or "guizang" in low
+            or "归藏" in prompt
+        ):
+            return "html"
         if "ppt" in low or "演示" in prompt or "幻灯片" in prompt or "路演" in prompt:
             return "pptx"
         if "excel" in low or "表格" in prompt or "xlsx" in low or "数据表" in prompt:

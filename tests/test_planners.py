@@ -9,6 +9,7 @@ def test_planner_skills_are_registered(client):
         "aigc_planner",
         "coding_planner",
         "reasoning_planner",
+        "signature_planner",
     } <= names
 
 
@@ -31,3 +32,12 @@ def test_office_task_writes_reasoning_plan(client):
     assert "reasoning.plan" in event_types
     assert "office_planner" in detail["skills_used"]
     assert "reasoning_planner" in detail["skills_used"]
+    assert "signature_planner" in detail["skills_used"]
+    plan = next(
+        entry["value"]
+        for entry in detail["blackboard"]
+        if entry["key"] == "reasoning_plan"
+    )
+    assert plan["signature"]["big_idea"]
+    assert plan["signature"]["wow_moment"]
+    assert plan["signature"]["anti_patterns"]

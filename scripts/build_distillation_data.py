@@ -66,7 +66,11 @@ def main() -> None:
             scene = agent_config.get(scene_id)
             if scene.id != scene_id:
                 scene = agent_config.get("general")
-            planner_names = [f"{scene.contract}_planner", "reasoning_planner"]
+            planner_names = [
+                f"{scene.contract}_planner",
+                "signature_planner",
+                "reasoning_planner",
+            ]
             instructions = "\n\n".join(
                 manifest.instructions
                 for name in planner_names

@@ -22,6 +22,25 @@ def test_chat_can_generate_office_artifact(client):
     assert download.content[:2] == b"PK"
 
 
+def test_chat_can_generate_guizang_html_artifact(client):
+    session = client.post("/api/chat/sessions", json={}).json()
+    reply = client.post(
+        f"/api/chat/sessions/{session['id']}/messages",
+        json={
+            "content": "用归藏风格做一份网页 PPT，主题是测试",
+            "web_search": False,
+            "workspace": False,
+        },
+    )
+    assert reply.status_code == 200, reply.text
+    assistant = reply.json()["messages"][1]["content"]
+    match = re.search(r"/api/chat/artifacts/[0-9a-f]+/download", assistant)
+    assert match, assistant
+    download = client.get(match.group(0))
+    assert download.status_code == 200
+    assert download.content.startswith(b"<!DOCTYPE html>")
+
+
 def test_chat_web_search_adds_sources(client, monkeypatch):
     monkeypatch.setattr(
         "app.services.chat_tools.search_web",

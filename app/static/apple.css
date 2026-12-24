@@ -155,6 +155,13 @@ h3 { font-size: 20px; line-height: 1.25; }
   box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transform: none;
 }
+
+img.brand-mark {
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28);
+}
 .brand-text strong {
   font-family: var(--sans);
   font-size: 17px;

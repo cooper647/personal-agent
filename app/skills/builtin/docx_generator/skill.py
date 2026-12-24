@@ -119,14 +119,14 @@ def build_docx_document(
 
     header = section.header.paragraphs[0]
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    header_run = header.add_run(f"专属 Agent · {scene_label}")
+    header_run = header.add_run(f"Zode-Agent · {scene_label}")
     _set_east_asian(header_run, "微软雅黑")
     header_run.font.size = Pt(8)
     header_run.font.color.rgb = MUTED
 
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    footer_run = footer.add_run("由专属 Agent 平台生成 · 第 ")
+    footer_run = footer.add_run("由 Zode-Agent 平台生成 · 第 ")
     _set_east_asian(footer_run, "微软雅黑")
     footer_run.font.size = Pt(8)
     footer_run.font.color.rgb = MUTED
@@ -175,7 +175,7 @@ def build_docx_document(
     meta_paragraph = doc.add_paragraph()
     meta_paragraph.paragraph_format.space_before = Pt(60)
     meta_run = meta_paragraph.add_run(
-        f"{date.today().isoformat()}  ·  由专属 Agent 平台生成  ·  可继续编辑"
+        f"{date.today().isoformat()}  ·  由 Zode-Agent 平台生成  ·  可继续编辑"
     )
     _set_east_asian(meta_run, "微软雅黑")
     meta_run.font.size = Pt(9)
@@ -231,7 +231,7 @@ def build_docx_document(
         doc.add_paragraph("暂无内容。")
 
     doc.core_properties.title = title
-    doc.core_properties.author = "专属 Agent"
+    doc.core_properties.author = "Zode-Agent"
     doc.core_properties.subject = subtitle
     path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(path))

@@ -1,6 +1,8 @@
-# 专属 Agent · Personal Agent Studio
+# Zode-Agent · Personal Agent Studio
 
-> 你的个人专属 Agent：打开就能聊，模型、人设、记忆和文件都由你掌控。  
+![Zode-Agent Logo](screenshots/zode-logo.png)
+
+> 你的个人 Zode-Agent：打开就能聊，模型、人设、记忆和文件都由你掌控。  
 > 需要多 Agent 协作时，再把任务「交给团队」：场景路由、主笔产出、AUX 评审、共享黑板、Skill 落盘与成本账本。
 
 ![个人对话工作台](screenshots/01-chat.png)
@@ -21,11 +23,13 @@
 | 专家 Agent 体系 | ✅ | 办公 / AIGC 短剧 / Coding / 通用四个场景域，主笔 + 2 位评审，声明式 `config/agents.yaml` |
 | 主从协作与评审闭环 | ✅ | 主笔初稿 → 两位 AUX 独立评审（只看初稿）→ 最多 2 轮修订 → 均分 ≥ 8 交付 |
 | 共享黑板 | ✅ | `plan / draft_vN / review_N_* / final / sources`，版本化、作者、时间可查 |
-| Skill 体系 | ✅ | `SKILL.md` 自描述；启动扫描；按任务动态匹配 top-k；内置 PPTX / DOCX / XLSX / 分镜 / 代码包 / Markdown + 4 个规划技能 |
-| 场景规划技能 | ✅ | `office_planner` / `aigc_planner` / `coding_planner` / `reasoning_planner`；先产出可审计计划，再写初稿 |
+| Skill 体系 | ✅ | `SKILL.md` 自描述；启动扫描；按任务动态匹配 top-k；内置 7 个交付技能 + 5 个规划技能 + 8 个扩展技能 |
+| 场景规划技能 | ✅ | `office_planner` / `aigc_planner` / `coding_planner` / `reasoning_planner` / `signature_planner`；先产出可审计计划，再写初稿 |
+| 场景扩展技能 | ✅ | 按关键词追加：数据分析、研究简报、剧本、视频提示词、代码评审、安全审查、测试计划、会议纪要 |
+| Guizang HTML PPT | ✅ | 内嵌 `op7418/guizang-ppt-skill`（AGPL-3.0）；`format=html` / “网页 PPT / 归藏 / 瑞士风”时生成单文件 HTML 幻灯片 |
 | 推理计划 / 蒸馏数据 | ✅/⚠️ | `reasoning_plan` 写入黑板；导出包含计划；`build_distillation_data.py` 生成 teacher plan JSONL；训练编排未做 |
 | 资料库 RAG | ✅ | 上传解析（md/txt/pdf/docx/xlsx/csv/html/json）→ 切分 → 向量化 → 混合检索（向量 + 关键词）→ 任务引用 |
-| 产物交付 | ✅ | 真实 `.pptx` / `.docx` / `.xlsx` / `.zip` / `.md`，可下载；已用 Office 库重新打开校验 |
+| 产物交付 | ✅ | 真实 `.pptx` / `.docx` / `.xlsx` / `.zip` / `.md` / `.html`（Guizang），可下载；Office 文件已用库重新打开校验 |
 | 任务事件流 | ✅ | 任务级 SSE 实时事件（路由、初稿、评审、修订、产物、完成）；不是逐 token 流 |
 | 成本账本 | ✅ | 按档位 / 场景 / Agent / 天聚合；最近调用明细；Mock 模式成本为 0 |
 | 最小前端 | ✅ | 对话 / 任务 / 资料库 / 设置；管理区含技能 / 场景 / 画布 / 团队 / 成本；明暗主题；响应式 |
@@ -33,6 +37,7 @@
 | 长期记忆 API | ✅ | `/api/memory` 偏好读写；任务提示词自动带入；按成员隔离 |
 | 个人对话 | ✅ | 默认入口；多会话、历史消息、直接对话、资料库检索、交给团队 |
 | 对话工具调用 | ✅ | 模型输出 JSON 工具调用；支持 office_generate / web_search / workspace_*；最多 4 步；工具失败回传给模型 |
+| PPT 配图 | ✅ | 图片搜索 / 网页抓图 / 下载 / 压缩 / 插入；支持本地图片、URL、搜索词、网页地址；PPTX 与 Guizang HTML 都支持 |
 | 对话生成 Office | ✅ | 直接调用 docx / pptx / xlsx 技能，产物存 `chat_artifacts`，下载链接写入回答 |
 | 联网搜索 | ✅ | Bing HTML 搜索 + 抓取结果页正文；可开关；结果注入上下文并在末尾列出来源 |
 | 工作区读写 | ✅ | 设置工作区根目录；列目录 / 读 / 写 UTF-8 文本；路径越界与 `.env` / `.git` / `.ssh` 拦截 |
@@ -50,12 +55,18 @@
 
 **已验证**
 
-- 74 个后端测试通过（`python -m pytest -q`）。
-- 场景规划测试：4 个规划技能注册、office 任务写入 `reasoning_plan`、`reasoning.plan` 事件、`skills_used` 包含规划技能。
+- 89 个后端测试通过（`python -m pytest -q`）。
+- 场景规划测试：5 个规划技能注册、office 任务写入 `reasoning_plan`、`reasoning.plan` 事件、`skills_used` 包含规划技能；`signature` 包含 big_idea / wow_moment / anti_patterns。
+- 扩展技能测试：8 个扩展技能注册；办公数据/研究、AIGC 剧本/提示词、Coding 评审/安全/测试、通用会议纪要按关键词触发并生成额外产物。
+- Guizang PPT 测试：`guizang_ppt` 注册、`format=html` 任务生成单文件 HTML、杂志/瑞士两套模板、无 `[必填]` 占位符；真实模型网页 PPT 任务已成功生成并下载。
 - 蒸馏脚本在演示模式验证通过：生成 2 条 teacher plan 记录（临时输出已清理）。
 - 对话工具测试：Office 文件生成与下载、联网搜索与网页正文抓取、搜索结果注入、工作区读写、路径越界/敏感文件拦截。
+- 图片测试：本地图片插入 PPTX、Guizang HTML 内嵌 data URI、`normalize_sections` 保留 image 字段、网页图片候选解析与 page 解析；真实模型 PPTX 与 Guizang HTML 各生成 3 张图片。
+- 网页抓图测试：真实抓取 `https://www.w3schools.com/html/html_images.asp`，解析 `og:image`/`img`/`srcset` 并成功下载、压缩、插入。
+- 品牌测试：`/api/config` 返回 `Zode-Agent`，`/static/logo.svg`、`/favicon.svg` 可访问，默认 profile 名称为 `Zode-Agent`。
 - 真实模型工具链验证：DeepSeek-V4.1-Flash 下完成 JSON 工具循环；实际生成 `.pptx`、联网搜索并抓取天气页正文、读取并改写工作区文件。
-- 真实模型规划验证：office 任务产出 `reasoning_plan`（含 approaches / risks / verification / section_plan），并成功生成 `.pptx`。
+- 真实模型规划验证：office 任务产出 `reasoning_plan`（含 approaches / risks / verification / section_plan / signature），并成功生成 `.pptx`；`signature` 包含 big_idea、wow_moment、visual_metaphor、specific_details、anti_patterns、acceptance。
+- 真实模型扩展验证：office 数据/研究任务额外生成数据分析工作簿和研究简报；Coding 真实任务在本次验证中出现 provider 空响应/超时，Mock 与单测通过。
 - Apple-inspired UI：桌面/移动/暗色截图、console 0 error、无横向溢出；计算样式与对比度审计通过。
 - 个人对话测试：会话创建、历史消息、Mock 回复、成员隔离。
 - 个人设定 / 模型设置测试：人设读写、默认场景校验、模型配置读取、演示模式测试。
@@ -88,7 +99,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8010
 
 打开 <http://127.0.0.1:8010>，默认进入「对话」页。第一次使用建议先点左侧「设置」：
 
-- 在「我的 Agent」里设置名称、人设、回答风格、默认场景和长期记忆；
+- 在「Zode-Agent」里设置名称、人设、回答风格、默认场景和长期记忆；
 - 在「模型连接」里填入 Base URL、API Key、MAIN/AUX/TOOL 模型，保存并测试连接；
 - 没有配置模型时会进入**演示模式**（Mock），对话里会明确标注；不会自动塞示例任务。
 
@@ -260,9 +271,10 @@ docker compose up --build
 - `office_planner`：PPT / Word / Excel 的受众、结论、证据、结构与质量门禁；
 - `aigc_planner`：短剧/漫剧的钩子、人物动机、分镜、连续性与视觉提示词；
 - `coding_planner`：需求/验收、接口、测试、安全、文件结构与交付；
-- `reasoning_planner`：跨场景的拆解、候选方案比较、假设/风险/自检。
+- `reasoning_planner`：跨场景的拆解、候选方案比较、假设/风险/自检；
+- `signature_planner`：把 GPT-6.3 Astra 公开提示词模式转化为“惊艳质量”规划：一句话承诺、记忆点、视觉/结构隐喻、具体细节、反模式和验收。
 
-公开方法参考 Plan-and-Solve、ReAct、Self-Consistency、Reflexion、Tree of Thoughts，以及 `dair-ai/Prompt-Engineering-Guide`；仓库、星数和许可见 [SKILL_SOURCES.md](docs/SKILL_SOURCES.md)。**不抓取闭源模型的私有思维链**，只做结构化、可审计的推理计划。
+公开方法参考 Plan-and-Solve、ReAct、Self-Consistency、Reflexion、Tree of Thoughts，以及 `dair-ai/Prompt-Engineering-Guide`；GPT-6.3 Astra 的公开提示词研究见 [GPT6_PROMPT_RESEARCH.md](docs/GPT6_PROMPT_RESEARCH.md)。仓库、星数和许可见 [SKILL_SOURCES.md](docs/SKILL_SOURCES.md)。**不抓取闭源模型的私有思维链**，只做结构化、可审计的推理计划。
 
 生成蒸馏数据：
 
@@ -274,6 +286,32 @@ python scripts\build_distillation_data.py --limit 8 --out eval\distillation\teac
 - 第一条导出任务终稿、评审、反馈、`reasoning_plan`；
 - 第二条用配置的 MAIN 模型作为 teacher，按场景规划技能生成 chat 风格 JSONL；
 - 训练（LoRA / DPO）不在仓库内，数据格式和边界见 [DISTILLATION.md](docs/DISTILLATION.md)。
+
+### 14. Guizang HTML 幻灯片
+
+PPT 模块现在除了 `.pptx`，还支持 Guizang 的网页 PPT：
+
+- 上游：`third_party/guizang-ppt-skill/`（`op7418/guizang-ppt-skill`，AGPL-3.0，作者歸藏）。
+- 任务 `format=html`，或 prompt 里出现“网页 PPT / HTML 幻灯片 / Guizang / 归藏 / 瑞士风”时，自动选择 `guizang_ppt`。
+- 默认生成风格 A（电子杂志 × 电子墨水）；prompt 含“瑞士 / Swiss / 国际主义”时生成风格 B（瑞士国际主义）。
+- 输出单文件 `.html`，保留上游的翻页、演讲者模式、备注、主题和动效；可直接在浏览器打开。
+- 对话里也可以说“用归藏风格做一份网页 PPT”，聊天工具会调用 `office_generate(kind="html")`。
+- 由于上游是 AGPL-3.0，本项目整体按 AGPL-3.0 分发，见 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`。
+
+### 15. PPT 配图
+
+PPTX 和 Guizang HTML 都支持图片：
+
+- **搜索词**：section 里写 `"image": {"query": "AI 个人助手 产品界面", "caption": "示意图"}`；生成时用 Bing Images 搜索、下载、压缩后插入。
+- **直接 URL**：`"image": {"url": "https://.../x.jpg", "caption": "..."}`。
+- **本地图片**：`"image": {"path": "assets/cover.jpg", "caption": "..."}`，相对工作区根目录；也支持对话工作区。
+- **网页抓图**：`"image": {"page": "https://example.com/article", "caption": "..."}`；会解析网页的 `og:image`、`img`、`srcset`，下载、校验、压缩后插入。
+- 任务 prompt 里说“需要配图 / 带图片 / 图文并茂”，模型会在相关 section 输出 image 查询；如果用户给了网页链接并说“从这个网页抓图”，模型会填 `image.page`。没有合适图片时宁可不放。
+- 图片会转成 JPEG、限制到 1600px 以内；下载上限 8MB；只允许公网 HTTP/HTTPS，阻止内网地址。
+- 图片搜索复用 `AGENT_WEB_SEARCH_ENABLED`；关闭联网后仍可用本地图片或直接 URL。
+- 当前不支持 AI 生成图片；需要接图像生成 API 时可以再加。
+
+> 联网图片来自公开搜索结果，正式对外发布前请确认版权/授权；本项目不声明这些图片的商用权利。
 
 ## 三、与方案的对应关系
 
@@ -312,6 +350,7 @@ agent-platform/
 │   │   ├── prompts.py          # 提示词与 JSON 契约
 │   │   ├── quota.py            # 每日 token 配额
 │   │   ├── web.py              # Bing HTML 搜索
+│   │   ├── images.py           # 图片搜索/下载/压缩/解析
 │   │   ├── workspace.py        # 工作区安全读写
 │   │   ├── envfile.py          # 设置页写 .env
 │   │   └── security.py         # 文件名、路径、zip、API Key 哈希、用户技能扫描
@@ -319,15 +358,16 @@ agent-platform/
 │   │   ├── registry.py         # 扫描 / 匹配 / 执行
 │   │   ├── runner.py           # 用户技能子进程执行
 │   │   ├── _sandbox_entry.py   # 子进程审计钩子沙箱
-│   │   └── builtin/            # 6 个交付技能 + 4 个规划技能（含 SKILL.md）
+│   │   └── builtin/            # 7 个交付技能 + 5 个规划技能 + 8 个扩展技能
 │   ├── rag/                    # 解析、切分、向量、混合检索
 │   ├── services/               # 运行时单例、任务队列、统计、用户、评测、对话 Agent、对话工具
 │   └── static/                 # index.html / styles.css / apple.css / app.js / favicon
 ├── config/agents.yaml          # 场景、主笔、评审、技能声明
+├── third_party/                # Guizang PPT Skill（AGPL-3.0，直接内嵌）
 ├── scripts/                    # 启动、种子、截图、评测、创建用户、数据导出、蒸馏数据
 ├── eval/                       # 评测数据集与结果
 ├── deploy/k8s/                 # K8s 单副本清单
-├── tests/                      # 74 个测试
+├── tests/                      # 89 个测试
 ├── docs/                       # 架构、设计、安全、部署、路线图、技能来源、蒸馏
 ├── examples/                   # 示例资料
 ├── screenshots/                # 真实运行截图
@@ -411,7 +451,7 @@ agent-platform/
 | GET/DELETE | `/api/chat/sessions/{id}` | 会话详情（含消息）、删除会话 |
 | POST | `/api/chat/sessions/{id}/messages` | 发送消息；可带 `web_search` / `workspace` 开关；返回用户/助手消息 |
 | GET | `/api/chat/artifacts/{id}/download` | 下载对话中生成的 Office 文件 |
-| GET/PUT | `/api/profile` | 我的 Agent 名称、人设、风格、默认场景、长期记忆、工作区根目录 |
+| GET/PUT | `/api/profile` | Zode-Agent 名称、人设、风格、默认场景、长期记忆、工作区根目录 |
 | GET/PUT | `/api/settings/model` | 模型连接配置（管理员）；不回传 API Key |
 | POST | `/api/settings/model/test` | 测试模型连接（管理员） |
 | GET | `/api/me` | 当前成员/令牌身份、角色、配额 |
@@ -474,6 +514,7 @@ agent-platform/
 - 联网搜索使用 Bing HTML，并抓取前 2 个结果页正文；可能受网络、地区或反爬影响；需要更稳定的搜索可替换为 SearXNG / Serper / Brave API。`web_fetch` 只允许公网 HTTP/HTTPS，拒绝内网/回环地址。
 - 工作区只支持 UTF-8 文本，单文件读写上限 1MB；不执行 shell；`.env` / `.git` / `.ssh` 被禁止。工作区根目录由用户在设置里指定，写文件前会先读取原文件。
 - 对话生成的 Office 文件由内置技能模板生成；UI 已是 Apple-inspired 主题，但 PPT / DOCX 模板仍使用原来的纸墨配色，后续可统一。
+- 真实模型 Coding 任务可能遇到 provider 空响应/超时（重试 3 次仍失败时任务失败）；Mock 与单测通过，建议降低单次输出规模或切换模型后重试。
 - 默认无登录；可设置 `AGENT_API_TOKEN`，或创建成员 API Key。支持 `Authorization: Bearer`、`X-API-Key`。为 EventSource 和下载链接保留 `?token=`，但该方式仅对 `/events` 与 `/download` 路径生效，其他接口不接受 query token。
 - 团队模式按成员隔离任务、资料、偏好、成本；管理员能看到全部。已有每日 token 配额（创建时预检查 + Gateway 调用前检查）。
 - 用户上传 Skill 默认**不可执行**；开启后会在子进程、超时、环境变量裁剪、静态危险模式扫描和审计钩子沙箱下运行（阻断网络/子进程/ctypes，限制读写路径）。这仍**不是容器级安全边界**，生产必须放进无网络、资源限额的容器。
@@ -559,8 +600,11 @@ agent-platform/
 - [路线图与当前进度](docs/ROADMAP.md)：对照方案 Phase 1~4 与第十四章的完成度。
 - [Skill 来源与许可](docs/SKILL_SOURCES.md)：高星仓库、星数、许可证与内嵌方式。
 - [场景规划与蒸馏](docs/DISTILLATION.md)：规划技能、teacher plan 数据与训练边界。
+- [GPT-6.3 提示词研究](docs/GPT6_PROMPT_RESEARCH.md)：公开资料、惊艳效果模式与内置 Skill 的映射。
 - [项目讲解与复现](PROJECT_GUIDE.md)：一份可独立阅读/分享的 Markdown 项目说明与复现指南。
 - [项目讲解与复现（详细版）](docs/REPRODUCE.md)：架构讲解、从零重建顺序、全新实例与故障排查。
+- [第三方声明](THIRD_PARTY_NOTICES.md)：Guizang PPT Skill 与参考项目的许可说明。
+- [品牌与 Logo](docs/BRAND.md)：Zode-Agent 的图形概念、颜色与使用规范。
 - 运行后访问 `http://127.0.0.1:8010/docs` 查看 OpenAPI。
 
 ---
@@ -584,4 +628,4 @@ A：当前数据访问集中在 `app/database.py` 与 `app/services/tasks.py`；
 
 ---
 
-**License / 使用范围**：这是个人项目 MVP，按需修改。若接入公司内部数据，请先按 `docs/SECURITY.md` 做合规与隔离评估。
+**License / 使用范围**：本项目内嵌 `op7418/guizang-ppt-skill`（AGPL-3.0），因此整体按 **AGPL-3.0** 分发，详见根目录 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`。若接入公司内部数据，请先按 `docs/SECURITY.md` 做合规与隔离评估。

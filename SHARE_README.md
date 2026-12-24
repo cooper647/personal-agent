@@ -1,10 +1,11 @@
 # 分享说明 / Quick Start
 
-这是一个从我的「专属 Agent」项目整理出的**干净发布包**，不包含我的 API Key、个人对话、任务数据和工作区文件。
+这是一个从我的「Zode-Agent」项目整理出的**干净发布包**，不包含我的 API Key、个人对话、任务数据和工作区文件。
 
 ## 包里有什么
 
 - 完整代码：`app/`、`config/`、`scripts/`、`tests/`
+- Guizang PPT Skill：`third_party/guizang-ppt-skill/`（AGPL-3.0）
 - 文档：`README.md`、`PROJECT_GUIDE.md`、`docs/`
 - 示例配置：`.env.example`
 - 示例资料：`examples/`
@@ -92,11 +93,11 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-当前应有 **74 passed**。
+当前应有 **89 passed**。
 
 ## 第一次使用建议
 
-1. 「设置 → 我的 Agent」：设置名称、人设、回答风格、默认场景、长期记忆、工作区根目录。
+1. 「设置 → Zode-Agent」：设置名称、人设、回答风格、默认场景、长期记忆、工作区根目录。
 2. 「设置 → 模型连接」：填自己的 Base URL、API Key、模型；保存并测试连接。
 3. 回到「对话」：
    - 直接聊天；
@@ -114,6 +115,7 @@ python -m pytest -q
 - 截图是演示数据，不是个人对话。
 - Docker / K8s 清单是单副本参考，未做容器实测；SQLite + 进程内线程池 + 本地文件不适合多副本。
 - 用户技能默认关闭执行；开启前请了解子进程沙箱不是容器级安全边界。
+- 项目内嵌 Guizang PPT Skill（AGPL-3.0），因此整体按 AGPL-3.0 分发；详见根目录 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`。
 
 ## 更多文档
 

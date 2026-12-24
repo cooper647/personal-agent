@@ -104,7 +104,7 @@ class EmbeddingConfig:
 
 @dataclass
 class Settings:
-    app_name: str = "专属 Agent"
+    app_name: str = "Zode-Agent"
     tagline: str = "PERSONAL AGENT STUDIO"
     project_root: Path = PROJECT_ROOT
     data_dir: Path = PROJECT_ROOT / "data"
@@ -121,6 +121,7 @@ class Settings:
     allow_user_skills: bool = False
     skill_top_k: int = 4
     reasoning_planner_enabled: bool = True
+    extension_skills_enabled: bool = True
     web_search_enabled: bool = True
     web_search_endpoint: str = "https://www.bing.com/search"
     web_search_timeout: float = 15.0
@@ -251,7 +252,7 @@ def get_settings() -> Settings:
         price_in=_float("EMBEDDING_PRICE_IN", 0.0),
     )
     settings = Settings(
-        app_name=_env("AGENT_APP_NAME", "专属 Agent") or "专属 Agent",
+        app_name=_env("AGENT_APP_NAME", "Zode-Agent") or "Zode-Agent",
         tagline=_env("AGENT_TAGLINE", "PERSONAL AGENT STUDIO") or "PERSONAL AGENT STUDIO",
         data_dir=data_dir,
         db_path=db_path,
@@ -267,6 +268,7 @@ def get_settings() -> Settings:
         allow_user_skills=_bool("AGENT_ALLOW_USER_SKILLS", False),
         skill_top_k=_int("AGENT_SKILL_TOP_K", 4),
         reasoning_planner_enabled=_bool("AGENT_REASONING_PLANNER", True),
+        extension_skills_enabled=_bool("AGENT_EXTENSION_SKILLS", True),
         web_search_enabled=_bool("AGENT_WEB_SEARCH_ENABLED", True),
         web_search_endpoint=_env("AGENT_WEB_SEARCH_ENDPOINT", "https://www.bing.com/search") or "https://www.bing.com/search",
         web_search_timeout=_float("AGENT_WEB_SEARCH_TIMEOUT", 15.0),

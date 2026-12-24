@@ -48,6 +48,12 @@ def _safe(root: Path, relative: str | Path) -> Path:
     return target
 
 
+def resolve_path(root: str | Path | None, relative: str | Path) -> Path:
+    """Resolve a file inside the workspace with the same safety checks as text access."""
+    base = resolve_root(root)
+    return _safe(base, relative)
+
+
 def list_files(root: str | Path | None, relative: str = ".", limit: int = 200) -> list[dict[str, object]]:
     base = resolve_root(root)
     target = _safe(base, relative)

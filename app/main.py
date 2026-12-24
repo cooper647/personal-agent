@@ -46,7 +46,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         version="0.1.0",
-        description="个人专属 Agent 平台：场景路由、主从评审、Skill 与资料库。",
+        description="个人 Zode-Agent 平台：场景路由、主从评审、Skill 与资料库。",
         lifespan=lifespan,
     )
     application.include_router(system.router)

@@ -9,8 +9,8 @@ from app.database import SessionLocal
 from app.models import Memory, utcnow_iso
 
 DEFAULT_PROFILE: dict[str, str] = {
-    "agent_name": "我的 Agent",
-    "agent_persona": "你是我的个人专属 Agent，擅长把问题拆解清楚，给出可执行建议。",
+    "agent_name": "Zode-Agent",
+    "agent_persona": "你是我的个人 Zode-Agent，擅长把问题拆解清楚，给出可执行建议。",
     "response_style": "先给结论，再给理由；简洁、直接、可执行。",
     "default_scene": "general",
     "memory_text": "",

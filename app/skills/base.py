@@ -16,3 +16,4 @@ class SkillContext:
     settings: Settings
     preferences: dict[str, Any] = field(default_factory=dict)
     sources: list[dict[str, Any]] = field(default_factory=list)
+    prompt: str = ""

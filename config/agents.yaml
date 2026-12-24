@@ -1,7 +1,7 @@
 # 场景、专家 Agent 与评审团队的声明式配置。
 # 新增一个场景/专家只需要在这里加配置，并在 skills 目录注册对应技能。
 app:
-  name: 专属 Agent
+  name: Zode-Agent
   tagline: PERSONAL AGENT STUDIO
 
 scenes:
@@ -31,6 +31,7 @@ scenes:
       - pptx_generator
       - docx_generator
       - xlsx_generator
+      - guizang_ppt
 
   aigc:
     label: AIGC 短剧场景

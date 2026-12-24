@@ -11,14 +11,14 @@ def build_chat_system_prompt(
     profile: dict[str, str],
     knowledge: list[dict[str, Any]] | None = None,
 ) -> str:
-    name = (profile.get("agent_name") or "我的 Agent").strip()
+    name = (profile.get("agent_name") or "Zode-Agent").strip()
     persona = (profile.get("agent_persona") or "").strip()
     style = (profile.get("response_style") or "").strip()
     memory = (profile.get("memory_text") or "").strip()
     knowledge_text = (
         format_knowledge(knowledge) if knowledge else "（本次未检索到资料库内容。）"
     )
-    return f"""你是「{name}」，用户的个人专属 Agent。
+    return f"""你是「{name}」，用户的个人 Zode-Agent。
 {persona}
 
 回答风格：{style or '先给结论，再给理由；简洁、直接、可执行。'}

@@ -83,13 +83,24 @@ def _agent_decision(
         word in prompt for word in ("工作区", "列出文件", "查看目录", "读取文件")
     ):
         return {"tool": "workspace_list", "arguments": {"path": "."}}
-    office_words = ("word", "docx", "ppt", "pptx", "excel", "xlsx", "文档", "幻灯片", "表格", "报告")
+    office_words = (
+        "word", "docx", "ppt", "pptx", "excel", "xlsx", "文档", "幻灯片", "表格", "报告", "配图",
+    )
     if any(word in lower for word in office_words) and any(
         word in prompt for word in ("生成", "制作", "做一份", "写一份", "导出", "整理成")
     ):
-        kind = "pptx" if ("ppt" in lower or "幻灯片" in prompt) else (
-            "xlsx" if ("excel" in lower or "表格" in prompt) else "docx"
-        )
+        if (
+            "html" in lower
+            or "网页ppt" in lower
+            or "网页 ppt" in lower
+            or "归藏" in prompt
+            or "guizang" in lower
+        ):
+            kind = "html"
+        else:
+            kind = "pptx" if ("ppt" in lower or "幻灯片" in prompt) else (
+                "xlsx" if ("excel" in lower or "表格" in prompt) else "docx"
+            )
         title = derive_title(prompt, "office")
         sections: list[dict[str, Any]] = [
             {
@@ -115,6 +126,12 @@ def _agent_decision(
                     },
                 }
             )
+        if any(word in prompt for word in ("配图", "图片", "插图", "封面图", "带图", "图文")):
+            for section in sections[:2]:
+                section["image"] = {
+                    "query": f"{title} 配图",
+                    "caption": "演示模式图片",
+                }
         return {
             "tool": "office_generate",
             "arguments": {
@@ -122,6 +139,7 @@ def _agent_decision(
                 "title": title,
                 "subtitle": "演示模式生成",
                 "summary": "这是演示模式下的文件生成示例。",
+                "style": "swiss" if ("瑞士" in prompt or "swiss" in lower) else "magazine",
                 "sections": sections,
             },
         }
@@ -380,9 +398,17 @@ def _generic_sections() -> list[dict[str, Any]]:
 def _office_draft(prompt: str, meta: dict[str, Any], round_no: int) -> dict[str, Any]:
     title = derive_title(prompt, "office")
     fmt = (meta.get("format_hint") or "").lower()
-    if fmt not in {"pptx", "docx", "xlsx"}:
+    if fmt not in {"pptx", "docx", "xlsx", "html"}:
         low = prompt.lower()
-        if "ppt" in low or "演示" in prompt or "幻灯片" in prompt or "路演" in prompt:
+        if (
+            "html" in low
+            or "网页ppt" in low
+            or "网页 ppt" in low
+            or "归藏" in prompt
+            or "guizang" in low
+        ):
+            fmt = "html"
+        elif "ppt" in low or "演示" in prompt or "幻灯片" in prompt or "路演" in prompt:
             fmt = "pptx"
         elif "excel" in low or "表格" in prompt or "xlsx" in low:
             fmt = "xlsx"
@@ -401,6 +427,12 @@ def _office_draft(prompt: str, meta: dict[str, Any], round_no: int) -> dict[str,
 
     sections = [dict(s) for s in sections]
     sections.extend(_knowledge_section(meta))
+    if any(word in prompt for word in ("配图", "图片", "插图", "封面图", "带图", "图文")):
+        for section in sections[:2]:
+            section["image"] = {
+                "query": f"{title} 配图",
+                "caption": "演示模式图片",
+            }
     if round_no >= 1:
         sections.append(
             {
@@ -999,6 +1031,14 @@ class MockLLM:
                         {"heading": "概述", "goal": "给出结论与背景", "evidence": ["用户输入"]},
                         {"heading": "要点", "goal": "展开关键论据与行动", "evidence": ["资料库或联网结果"]},
                     ],
+                    "signature": {
+                        "big_idea": "先给结论，再用具体证据和行动项支撑",
+                        "wow_moment": "一个可复述的核心判断 + 一个具体例子",
+                        "visual_metaphor": "从问题到行动的路线图",
+                        "specific_details": ["一个核心数字", "一个具体场景", "一个可执行动作"],
+                        "anti_patterns": ["空泛开场", "堆砌 bullet", "只有观点没有证据"],
+                        "acceptance": ["读者能复述核心观点", "每个章节有具体细节", "下一步可执行"],
+                    },
                 },
                 ensure_ascii=False,
             )
